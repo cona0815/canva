@@ -5,8 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
-<!-- 主播描述詞產生器 v1.6 2026-11-24 · Cona 老師的資訊教室
+<!-- 主播描述詞產生器 v1.7 2026-11-30 · Cona 老師的資訊教室
      五年級 Canva 虛擬主播課：學生用勾選的方式組出描述詞，貼到 Canva 生成自己的主播，再讓主播動起來說話。
+     v1.7：描述詞一定會加上「頭頂、帽子、飾品完整在畫面裡，頭上方留空白，不要被裁切」和「畫面健康、適合國小學生、服裝端正不暴露」；
+           三個模式的說明都加上紅色「班級規定」：不可以生成不雅、暴露、暴力、恐怖或嘲笑別人的內容
      v1.6：「20 動物主播」變成風格選項之一，畫法固定用日式 Q 版可愛（軟萌動物角色）；拿掉「主角是誰」，選 20 就是動物主播、選其他風格就是人物
      v1.5.2：補齊風格樣張 13～16、19、20（全部 20 張都有樣張了）
      v1.5.1：「動物主播」改成風格區最後一張卡片（20 動物主播，一個角色），點了就切換成動物主播；拿掉快速範本裡的動物主播
@@ -113,6 +115,9 @@ footer{color:var(--muted);font-size:12px;text-align:right}
 .sec::after{content:"";flex:1;height:2px;background:var(--line)}
 .presets{grid-column:1/-1;background:var(--sun-soft);border:2px solid var(--sun);border-radius:14px;padding:10px 12px 12px}
 .presets .chip{background:var(--paper)}
+.rule-line{margin:8px 0 0;font-size:13px;font-weight:700;color:var(--live);background:rgba(226,59,59,.1);border-radius:8px;padding:4px 8px}
+.no.rule{border-left-color:var(--live);background:rgba(226,59,59,.12);border-radius:0 8px 8px 0;padding:6px 10px;color:var(--ink)}
+.no.rule b:first-child{display:block;color:var(--live)}
 .grp .note{color:var(--muted);font-size:13px;margin:6px 0 0}
 details.favs{margin-top:8px;font-size:14px}
 details.favs summary{cursor:pointer;color:var(--navy);font-weight:700}
@@ -164,6 +169,7 @@ details.favs summary{cursor:pointer;color:var(--navy);font-weight:700}
           <button class="btn" id="bRand">隨機</button>
           <button class="btn" id="bClear">清除</button>
         </div>
+        <p class="rule-line">⚠️ 班級規定：不可以生成不雅、暴露、暴力、恐怖，或嘲笑別人的圖片和影片。</p>
         <div class="warn" id="warn"></div>
         <details class="favs" id="favs"><summary id="favSum">我的收藏（0）</summary><div id="favList"></div></details>
       </div>
@@ -176,6 +182,7 @@ details.favs summary{cursor:pointer;color:var(--navy);font-weight:700}
           <li>只差一點點？用上面的「③ 修改一個地方」，一次改一項。</li>
         </ol>
         <div class="talk"><b>不知道怎麼選？</b><br>先點最上面的「快速開始」範本，再換掉你不喜歡的地方。選太多反而會亂，每一類選一兩個就好。</div>
+<p class="no rule"><b>⚠️ 班級規定</b>生成的圖片和影片要能在全班面前播放：<b>不可以</b>生成不雅、暴露、暴力、恐怖，或嘲笑別人的內容。</p>
         <p class="no"><b>不要打</b>真人的名字、卡通角色或球隊的名字。AI 會拒絕，也可能侵權。<br>標題和台名之後在 Canva 自己加字，AI 畫出來的字常常是亂的。</p>
       </div>
       <div class="card tips" id="tips-vid" hidden>
@@ -188,6 +195,7 @@ details.favs summary{cursor:pointer;color:var(--navy);font-weight:700}
           <li>嘴巴沒動、臉變奇怪？按「重新產生」。每次都會用掉 AI 次數，不要一直按。</li>
         </ol>
         <div class="talk"><b>小提醒</b><br>動作勾太多，臉容易變形。說話的樣子選一個，其他各勾一兩個就好。</div>
+<p class="no rule"><b>⚠️ 班級規定</b>生成的圖片和影片要能在全班面前播放：<b>不可以</b>生成不雅、暴露、暴力、恐怖，或嘲笑別人的內容。</p>
         <p class="teacher">老師注意：Canva 教育版的學生帳號，「圖片轉影片」預設是關閉的，要由學校的 Canva 管理員開啟。</p>
       </div>
       <div class="card tips" id="tips-edit" hidden>
@@ -197,11 +205,12 @@ details.favs summary{cursor:pointer;color:var(--navy);font-weight:700}
           <li>在下面「你想要變更什麼？」的框框貼上描述詞，按送出。</li>
           <li>改好了再改下一個地方。<b>一次只改一項</b>，效果最好。</li>
         </ol>
+<p class="no rule"><b>⚠️ 班級規定</b>生成的圖片和影片要能在全班面前播放：<b>不可以</b>生成不雅、暴露、暴力、恐怖，或嘲笑別人的內容。</p>
         <div class="talk"><b>為什麼要一次改一項？</b><br>一次要求太多，AI 可能把整個人都換掉。說清楚「其他地方都不要變」，主播才會還是同一個人。</div>
       </div>
     </aside>
   </div>
-  <footer>Cona 老師的資訊教室 · 主播描述詞產生器 v1.6 · 2026-11-24</footer>
+  <footer>Cona 老師的資訊教室 · 主播描述詞產生器 v1.7 · 2026-11-30</footer>
 </div>
 <div class="toast" id="toast"></div>
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="風格大圖">
@@ -317,6 +326,10 @@ const G_IMG=[
   ['角色在畫面中間','character centered'],['高畫質細節','high quality, detailed'],['線條乾淨','clean lines']]}
 ];
 const MOUTH='嘴巴閉著（好做說話動畫）';
+/* v1.7：每一句描述詞都會加上——頭和飾品不要被裁到、內容要適合國小學生 */
+const SAFE={zh:'頭頂、帽子和頭上的飾品都要完整在畫面裡，頭的上方要留一些空白，不要被裁切。畫面健康、適合國小學生觀看，服裝端正、不暴露。',en:'The whole head, hat and head accessories must be fully inside the frame, with some empty space above the head; do not crop the top. Wholesome and appropriate for elementary school students, modest clothing.',
+  vzh:'頭頂和頭上的飾品一直都在畫面裡，不要跑出畫面。畫面健康、適合國小學生觀看。',
+  ven:'The top of the head and head accessories stay inside the frame the whole time. Wholesome and appropriate for elementary school students.'};
 /* 風格樣張：老師用「風格樣張描述詞」在夢想實驗室生成，檔名是風格的編號（01＝第一個風格）。有圖的編號列在這裡 */
 const STICKER='Q 版貼紙小人', ANIMAL_CARD='動物主播';
 /* 選了風格「動物主播」就是動物主播（畫法固定日式 Q 版可愛），選其他風格就是人物 */
@@ -545,6 +558,7 @@ function composeImg(){
     if(v('buddy'))s.push(`旁邊有一隻可愛的${v('buddy')}。`);
     const sc=[v('bg')?`背景是${Z('bg')}`:'',v('light')||''].filter(Boolean);if(sc.length)s.push(sc.join('，')+'。');
     const tail=[v('frame')?v('frame')+'構圖':'',v('angle')?Z('angle'):'',...ex];if(tail.length)s.push(tail.join('，')+'。');
+    s.push(SAFE.zh);
     if(freeTxt())s.push(endZh(freeTxt()));
     return s.join('');
   }
@@ -566,6 +580,7 @@ function composeImg(){
   if(v('buddy'))s.push(`A cute little ${E('buddy')} sidekick is next to the anchor.`);
   const sc=[v('bg')?`Background: ${E('bg')}`:'',E('light')].filter(Boolean);if(sc.length)s.push(sc.join(', ')+'.');
   const tail=[v('frame')?E('frame')+' shot':'',E('angle'),...ex.map(x=>enOf('extra',x))].filter(Boolean);if(tail.length)s.push(cap(tail.join(', '))+'.');
+  s.push(SAFE.en);
   if(freeTxt())s.push(freeTxt());
   return s.join(' ');
 }
@@ -580,6 +595,7 @@ function composeVid(){
     if(L('vbg').length)s.push(L('vbg').join('、')+'。');
     if(v('vcam'))s.push(v('vcam')+'。');
     if(L('vlock').length)s.push(L('vlock').map(x=>zhOf('vlock',x)).join('，')+'。');
+    s.push(SAFE.vzh);
     if(freeTxt())s.push(endZh(freeTxt()));
     return s.join('');
   }
@@ -589,6 +605,7 @@ function composeVid(){
   if(v('vhand'))s.push(cap(enOf('vhand',v('vhand')))+'.');
   if(v('vcam'))s.push(cap(enOf('vcam',v('vcam')))+'.');
   if(L('vlock').length)s.push(cap(L('vlock').map(x=>enOf('vlock',x)).join(', '))+'.');
+  s.push(SAFE.ven);
   if(freeTxt())s.push(freeTxt());
   return s.join(' ');
 }
@@ -606,11 +623,13 @@ function composeEdit(){
     if(val&&f)s+=endZh(f);
     const k=keep();
     s+=t[1]==='style'?'人物的長相、髮型和衣服都不要變。':`其他地方（${k.map(x=>x[0]).join('、')}）都不要變。`;
+    s+='頭頂和飾品都要完整在畫面裡，不要被裁切。畫面健康、適合國小學生觀看。';
     return s;
   }
   let s=t[3].replace('{v}',ev)+'.';
   if(val&&f)s+=' '+f;
   s+=t[1]==='style'?' Keep the same face, hairstyle and clothes.':` Keep everything else (${keep().map(x=>x[1]).join(', ')}) the same.`;
+  s+=' Keep the whole head and accessories inside the frame, nothing cropped. Wholesome and appropriate for elementary school students.';
   return s;
   function keep(){const skip={hair:'髮型',hairc:'髮型',face:'臉',eyes:'臉',outfit:'衣服',color:'衣服',pattern:'衣服',bg:'背景',light:'背景',animal:'臉 髮型'}[t[1]]||'';
     return [['臉','face'],['髮型','hairstyle'],['衣服','clothes'],['背景','background']].filter(x=>!skip.split(' ').includes(x[0]));}
