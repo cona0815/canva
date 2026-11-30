@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
-<!-- 主播描述詞產生器 v1.7 2026-11-30 · Cona 老師的資訊教室
+<!-- 主播描述詞產生器 v1.7.1 2026-11-30 · Cona 老師的資訊教室
      五年級 Canva 虛擬主播課：學生用勾選的方式組出描述詞，貼到 Canva 生成自己的主播，再讓主播動起來說話。
+     v1.7.1：生圖步驟改成到「夢想實驗室」→「工作室」，選模型和張數再按「產生」（首頁直接生成太慢）
      v1.7：描述詞一定會加上「頭頂、帽子、飾品完整在畫面裡，頭上方留空白，不要被裁切」和「畫面健康、適合國小學生、服裝端正不暴露」；
            三個模式的說明都加上紅色「班級規定」：不可以生成不雅、暴露、暴力、恐怖或嘲笑別人的內容
      v1.6：「20 動物主播」變成風格選項之一，畫法固定用日式 Q 版可愛（軟萌動物角色）；拿掉「主角是誰」，選 20 就是動物主播、選其他風格就是人物
@@ -177,8 +178,10 @@ details.favs summary{cursor:pointer;color:var(--navy);font-weight:700}
         <h3>到 Canva 這樣做</h3>
         <ol>
           <li>按「複製描述詞」。</li>
-          <li>到 Canva 首頁「你今天要設計些什麼呢？」（夢想實驗室）貼上，比例選 16:9，送出。</li>
-          <li>從生成的幾張圖裡挑一張最喜歡的，按「在編輯器中開啟」。</li>
+          <li>打開 Canva「夢想實驗室」，上方點 <b>「工作室」</b>（不要在首頁直接生成，會很慢）。</li>
+          <li>左上角選<b>模型</b>（照老師說的選，例如 GPT Image 2.5 Flare）。</li>
+          <li>把描述詞貼進框框，下面的<b>張數選 2</b>、比例選 <b>16:9</b>，按「產生」。</li>
+          <li>從生成的圖裡挑一張最喜歡的，點開後按「在編輯器中開啟」。</li>
           <li>只差一點點？用上面的「③ 修改一個地方」，一次改一項。</li>
         </ol>
         <div class="talk"><b>不知道怎麼選？</b><br>先點最上面的「快速開始」範本，再換掉你不喜歡的地方。選太多反而會亂，每一類選一兩個就好。</div>
@@ -201,7 +204,7 @@ details.favs summary{cursor:pointer;color:var(--navy);font-weight:700}
       <div class="card tips" id="tips-edit" hidden>
         <h3>到 Canva 這樣做</h3>
         <ol>
-          <li>在夢想實驗室生成的結果裡，點開那張圖。</li>
+          <li>在夢想實驗室「工作室」生成的結果裡，點開那張圖。</li>
           <li>在下面「你想要變更什麼？」的框框貼上描述詞，按送出。</li>
           <li>改好了再改下一個地方。<b>一次只改一項</b>，效果最好。</li>
         </ol>
@@ -210,7 +213,7 @@ details.favs summary{cursor:pointer;color:var(--navy);font-weight:700}
       </div>
     </aside>
   </div>
-  <footer>Cona 老師的資訊教室 · 主播描述詞產生器 v1.7 · 2026-11-30</footer>
+  <footer>Cona 老師的資訊教室 · 主播描述詞產生器 v1.7.1 · 2026-11-30</footer>
 </div>
 <div class="toast" id="toast"></div>
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="風格大圖">
