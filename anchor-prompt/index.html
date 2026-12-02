@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
-<!-- 主播描述詞產生器 v1.7.1 2026-11-30 · Cona 老師的資訊教室
+<!-- 主播描述詞產生器 v1.8 2026-12-02 · Cona 老師的資訊教室
      五年級 Canva 虛擬主播課：學生用勾選的方式組出描述詞，貼到 Canva 生成自己的主播，再讓主播動起來說話。
+     v1.8：描述詞一定加上「不要穿短裙、不要露出大腿，裙子或褲子要過膝」；拿掉「鏡頭角度」，一律正面；背景預設「純色背景（方便去背）」，選主播類型不再自動換背景
      v1.7.1：生圖步驟改成到「夢想實驗室」→「工作室」，選模型和張數再按「產生」（首頁直接生成太慢）
      v1.7：描述詞一定會加上「頭頂、帽子、飾品完整在畫面裡，頭上方留空白，不要被裁切」和「畫面健康、適合國小學生、服裝端正不暴露」；
            三個模式的說明都加上紅色「班級規定」：不可以生成不雅、暴露、暴力、恐怖或嘲笑別人的內容
@@ -213,7 +214,7 @@ details.favs summary{cursor:pointer;color:var(--navy);font-weight:700}
       </div>
     </aside>
   </div>
-  <footer>Cona 老師的資訊教室 · 主播描述詞產生器 v1.7.1 · 2026-11-30</footer>
+  <footer>Cona 老師的資訊教室 · 主播描述詞產生器 v1.8 · 2026-12-02</footer>
 </div>
 <div class="toast" id="toast"></div>
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="風格大圖">
@@ -260,7 +261,7 @@ const G_IMG=[
  {id:'outfit',sec:'穿搭',t:'服裝',hint:'最多 3 件',max:3,wide:true,o:[
   ['西裝外套','a blazer'],['白襯衫','a white shirt'],['套裝','a formal suit'],['西裝背心','a suit vest'],['背心','a vest'],
   ['毛衣','a sweater'],['針織開襟衫','a cardigan'],['帽T','a hoodie'],['T恤','a T-shirt'],['運動外套','a track jacket'],
-  ['球衣','a sports jersey'],['校隊外套','a varsity jacket'],['學生制服','a school uniform'],['水手服','a sailor uniform'],['洋裝','a dress'],
+  ['球衣','a sports jersey'],['校隊外套','a varsity jacket'],['學生制服','a school uniform'],['水手服','a sailor uniform'],['洋裝','a knee-length dress','過膝洋裝'],
   ['吊帶褲','overalls'],['牛仔外套','a denim jacket'],['皮衣外套','a leather jacket'],['雨衣','a raincoat'],['廚師服','a chef uniform'],
   ['實驗袍','a lab coat'],['探險背心','an explorer vest'],['太空衣','an astronaut suit'],['消防衣','a firefighter uniform'],['魔法師斗篷','a wizard cloak'],
   ['舞台表演服','a sparkly stage outfit'],['漢服','traditional Chinese hanfu'],['和服','a Japanese kimono'],['動物連身裝','a cute animal onesie'],['騎士披風','a knight cape']]},
@@ -322,17 +323,15 @@ const G_IMG=[
   ['明亮攝影棚燈','bright studio lighting'],['溫暖陽光','warm sunlight'],['金黃夕陽','golden sunset light'],
   ['夢幻粉彩','dreamy pastel atmosphere'],['霓虹夜晚','neon night lights'],['清新早晨','fresh morning light']]},
  {id:'frame',t:'構圖',single:true,o:[['半身','half-body'],['胸上特寫','chest-up close-up'],['全身','full-body']]},
- {id:'angle',t:'鏡頭角度',single:true,o:[['正面','front view','正面'],['微微側身','slightly turned three-quarter view','微微側身'],
-  ['由下往上（帥氣）','low angle, heroic','由下往上拍的帥氣角度'],['由上往下（可愛）','high angle, cute','由上往下拍的可愛角度']]},
  {id:'extra',t:'其他設定',wide:true,o:[
   ['畫面不要出現文字','no text or letters in the image'],['嘴巴閉著（好做說話動畫）','mouth closed'],
   ['角色在畫面中間','character centered'],['高畫質細節','high quality, detailed'],['線條乾淨','clean lines']]}
 ];
-const MOUTH='嘴巴閉著（好做說話動畫）';
+const MOUTH='嘴巴閉著（好做說話動畫）', PLAINBG='純色背景（方便去背）';
 /* v1.7：每一句描述詞都會加上——頭和飾品不要被裁到、內容要適合國小學生 */
-const SAFE={zh:'頭頂、帽子和頭上的飾品都要完整在畫面裡，頭的上方要留一些空白，不要被裁切。畫面健康、適合國小學生觀看，服裝端正、不暴露。',en:'The whole head, hat and head accessories must be fully inside the frame, with some empty space above the head; do not crop the top. Wholesome and appropriate for elementary school students, modest clothing.',
-  vzh:'頭頂和頭上的飾品一直都在畫面裡，不要跑出畫面。畫面健康、適合國小學生觀看。',
-  ven:'The top of the head and head accessories stay inside the frame the whole time. Wholesome and appropriate for elementary school students.'};
+const SAFE={zh:'頭頂、帽子和頭上的飾品都要完整在畫面裡，頭的上方要留一些空白，不要被裁切。畫面健康、適合國小學生觀看，服裝端正、不暴露，不要穿短裙、不要露出大腿，裙子或褲子要過膝。',en:'The whole head, hat and head accessories must be fully inside the frame, with some empty space above the head; do not crop the top. Wholesome and appropriate for elementary school students, modest clothing, no short skirts, no bare thighs; skirts or pants must cover the knees.',
+  vzh:'頭頂和頭上的飾品一直都在畫面裡，不要跑出畫面。畫面健康、適合國小學生觀看，服裝端正、不暴露。',
+  ven:'The top of the head and head accessories stay inside the frame the whole time. Wholesome and appropriate for elementary school students, modest clothing.'};
 /* 風格樣張：老師用「風格樣張描述詞」在夢想實驗室生成，檔名是風格的編號（01＝第一個風格）。有圖的編號列在這裡 */
 const STICKER='Q 版貼紙小人', ANIMAL_CARD='動物主播';
 /* 選了風格「動物主播」就是動物主播（畫法固定日式 Q 版可愛），選其他風格就是人物 */
@@ -426,7 +425,7 @@ function editGroups(){
 
 const MODES={
  img:{G:()=>G_IMG,sub:'勾一勾，組出你的主播，再貼到 Canva「夢想實驗室」生成圖片。',title:'你的描述詞',freeEx:'臉上有小雀斑、拿著一本書',
-   def:()=>{const d={kind:['新聞主播'],frame:['半身'],angle:['正面'],extra:['畫面不要出現文字',MOUTH,'角色在畫面中間']};d.bg=[BG_OF[d.kind[0]]];return d;}},
+   def:()=>{const d={kind:['新聞主播'],frame:['半身'],extra:['畫面不要出現文字',MOUTH,'角色在畫面中間']};d.bg=[PLAINBG];return d;}},
  vid:{G:()=>G_VID,sub:'先用 ① 做好主播圖片，再用這組描述詞，在 Canva「圖片轉影片」讓主播開口說話。',title:'動態描述詞',freeEx:'說到一半眨一下眼睛',
    def:()=>({vtalk:['平穩播報'],vface:['自然眨眼'],vhead:['輕輕點頭'],vbody:['自然呼吸起伏'],vhand:['手不要動'],vcam:['鏡頭固定不動'],
      vlock:['臉和髮型不要變','衣服和飾品不要變',NOBG,'最後回到一開始的姿勢（好接下一段）','不要出現文字']})},
@@ -443,12 +442,14 @@ function load(){
   try{
     const s=JSON.parse(localStorage.getItem(KEY)||'null');
     if(s&&s.data){for(const m of ['img','vid','edit'])if(s.data[m]&&s.data[m].sel)data[m]=Object.assign(data[m],s.data[m]);
-      mode=MODES[s.mode]?s.mode:'img';lang=s.lang==='en'?'en':'zh';favs=Array.isArray(s.favs)?s.favs.slice(0,8):[];return;}
+      mode=MODES[s.mode]?s.mode:'img';lang=s.lang==='en'?'en':'zh';favs=Array.isArray(s.favs)?s.favs.slice(0,8):[];
+      if(!s.v18){data.img.sel.bg=[PLAINBG];data.img.bgTouched=false;}   /* v1.8 第一次打開：背景改成預設的純色 */
+      return;}
     const o=JSON.parse(localStorage.getItem(OLDKEYS[0])||'null');
     if(o&&o.data){for(const m of ['img','vid'])if(o.data[m]&&o.data[m].sel)data[m]=Object.assign(data[m],o.data[m]);lang=o.lang==='en'?'en':'zh';}
   }catch(e){}
 }
-function save(){try{localStorage.setItem(KEY,JSON.stringify({data,mode,lang,favs}));}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({data,mode,lang,favs,v18:1}));}catch(e){}}
 function clean(){
   for(const m of ['img','vid','edit']){const d=data[m];d.free=String(d.free||'').slice(0,40);
     const gs=m==='edit'?null:MODES[m].G();
@@ -509,7 +510,7 @@ function toggle(g,v){
   if(mode==='img'&&g.id==='style'&&v===ANIMAL_CARD&&a.includes(v)){toast('變成動物主播！往下選一種動物');
     setTimeout(()=>{const el=$('g-animal');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});},150);}
   if(mode==='img'&&g.id==='style'&&v===STICKER&&a.includes(v)){s.frame=['全身'];toast('Q 版貼紙小人是全身的，構圖已改成全身');}
-  if(mode==='img'){if(g.id==='bg')cur().bgTouched=true;if(g.id==='kind'&&!cur().bgTouched&&a.length)s.bg=[BG_OF[a[0]]];}
+  if(mode==='img'){if(g.id==='bg')cur().bgTouched=true;}
   if(mode==='vid'){
     if(g.id==='vbg'&&a.length&&(s.vlock||[]).includes(NOBG)){s.vlock=s.vlock.filter(x=>x!==NOBG);toast('有背景動態，已取消「背景不要動」');}
     if(g.id==='vlock'&&v===NOBG&&a.includes(NOBG)&&(s.vbg||[]).length){s.vbg=[];toast('已取消背景小動態');}
@@ -522,7 +523,7 @@ function applyPreset(name,v){
   for(const k of ['kind','style','color','pattern','face','pose','buddy','light'])s[k]=v[k]?[v[k]]:[];
   if(v.who){s.who=[v.who];s.animal=v.animal?[v.animal]:[];}
   for(const k of ['outfit','acc','fantasy'])s[k]=[...(v[k]||[])];
-  s.bg=[v.bg||BG_OF[v.kind]];data.img.bgTouched=!!v.bg;
+  /* v1.8：範本不換背景，保持學生選的（預設純色方便去背） */
   update();toast(`套用「${name.replace(/^\S+\s/,'')}」！再選男生女生和頭髮`);
 }
 
@@ -553,14 +554,14 @@ function composeImg(){
     const p1=isAnimal()?[v('animal')?`主播是一隻可愛的${v('animal')}，像人一樣坐著`:'主播是一隻可愛的動物',eyes].filter(Boolean).join('，')
       :[who?`是${who}`:'',Z('skin'),hair,eyes].filter(Boolean).join('，');if(p1)s.push(p1+'。');
     const p2=[v('face')||'',closed?'嘴巴閉著':''].filter(Boolean).join('、');if(p2)s.push(`表情${p2}。`);
-    const cl=[outfit.length?`穿著${joinZh(outfit)}`:'',v('color')?`衣服以${v('color')}為主`:'',v('pattern')?Z('pattern'):''].filter(Boolean);
+    const cl=[outfit.length?`穿著${joinZh(outfit.map(x=>zhOf('outfit',x)))}`:'',v('color')?`衣服以${v('color')}為主`:'',v('pattern')?Z('pattern'):''].filter(Boolean);
     if(cl.length)s.push(cl.join('，')+'。');
     if(acc.length)s.push(`搭配${acc.join('、')}。`);
     if(fan.length)s.push(`還有${fan.join('、')}。`);
     if(v('pose'))s.push(Z('pose')+'。');
     if(v('buddy'))s.push(`旁邊有一隻可愛的${v('buddy')}。`);
     const sc=[v('bg')?`背景是${Z('bg')}`:'',v('light')||''].filter(Boolean);if(sc.length)s.push(sc.join('，')+'。');
-    const tail=[v('frame')?v('frame')+'構圖':'',v('angle')?Z('angle'):'',...ex];if(tail.length)s.push(tail.join('，')+'。');
+    const tail=[v('frame')?v('frame')+'構圖':'','正面',...ex].filter(Boolean);if(tail.length)s.push(tail.join('，')+'。');
     s.push(SAFE.zh);
     if(freeTxt())s.push(endZh(freeTxt()));
     return s.join('');
@@ -582,7 +583,7 @@ function composeImg(){
   if(v('pose'))s.push(cap(E('pose'))+'.');
   if(v('buddy'))s.push(`A cute little ${E('buddy')} sidekick is next to the anchor.`);
   const sc=[v('bg')?`Background: ${E('bg')}`:'',E('light')].filter(Boolean);if(sc.length)s.push(sc.join(', ')+'.');
-  const tail=[v('frame')?E('frame')+' shot':'',E('angle'),...ex.map(x=>enOf('extra',x))].filter(Boolean);if(tail.length)s.push(cap(tail.join(', '))+'.');
+  const tail=[v('frame')?E('frame')+' shot':'','front view',...ex.map(x=>enOf('extra',x))].filter(Boolean);if(tail.length)s.push(cap(tail.join(', '))+'.');
   s.push(SAFE.en);
   if(freeTxt())s.push(freeTxt());
   return s.join(' ');
@@ -626,13 +627,13 @@ function composeEdit(){
     if(val&&f)s+=endZh(f);
     const k=keep();
     s+=t[1]==='style'?'人物的長相、髮型和衣服都不要變。':`其他地方（${k.map(x=>x[0]).join('、')}）都不要變。`;
-    s+='頭頂和飾品都要完整在畫面裡，不要被裁切。畫面健康、適合國小學生觀看。';
+    s+='頭頂和飾品都要完整在畫面裡，不要被裁切。畫面健康、適合國小學生觀看，服裝端正、不要穿短裙、不要露出大腿。';
     return s;
   }
   let s=t[3].replace('{v}',ev)+'.';
   if(val&&f)s+=' '+f;
   s+=t[1]==='style'?' Keep the same face, hairstyle and clothes.':` Keep everything else (${keep().map(x=>x[1]).join(', ')}) the same.`;
-  s+=' Keep the whole head and accessories inside the frame, nothing cropped. Wholesome and appropriate for elementary school students.';
+  s+=' Keep the whole head and accessories inside the frame, nothing cropped. Wholesome and appropriate for elementary school students, modest clothing, no short skirts, no bare thighs.';
   return s;
   function keep(){const skip={hair:'髮型',hairc:'髮型',face:'臉',eyes:'臉',outfit:'衣服',color:'衣服',pattern:'衣服',bg:'背景',light:'背景',animal:'臉 髮型'}[t[1]]||'';
     return [['臉','face'],['髮型','hairstyle'],['衣服','clothes'],['背景','background']].filter(x=>!skip.split(' ').includes(x[0]));}
@@ -691,11 +692,11 @@ function random(){
       hair:[pick(v('hair'))],hairc:[pick(v('hairc'))],eyes:[pick(v('eyes'))],eyec:[pick(v('eyec'))],face:[pick(v('face'))],
       outfit:pickN(v('outfit'),1+Math.floor(Math.random()*2)),color:[pick(v('color'))],pattern:maybe(v('pattern'),.5),
       acc:pickN(v('acc'),1+Math.floor(Math.random()*3)),fantasy:Math.random()<.3?pickN(v('fantasy'),1):[],
-      pose:[pick(v('pose'))],buddy:maybe(v('buddy'),.35),light:[pick(v('light'))],frame:['半身'],angle:['正面'],extra:[...MODES.img.def().extra]};
+      pose:[pick(v('pose'))],buddy:maybe(v('buddy'),.35),light:[pick(v('light'))],frame:['半身'],extra:[...MODES.img.def().extra]};
     if(Math.random()<.25){s.style=[ANIMAL_CARD];s.animal=[pick(v('animal'))];for(const k of ['gender','age','skin','hair','hairc'])s[k]=[];}
     else s.style=[pick(v('style').filter(x=>x!==ANIMAL_CARD))];
     if(s.style[0]===STICKER)s.frame=['全身'];
-    s.bg=[BG_OF[s.kind[0]]];data.img.sel=s;data.img.bgTouched=false;toast('換了一個新主播！不喜歡的地方再改');
+    s.bg=[PLAINBG];data.img.sel=s;data.img.bgTouched=false;toast('換了一個新主播！不喜歡的地方再改');
   }else if(mode==='vid'){
     data.vid.sel={vtalk:[pick(v('vtalk'))],vface:pickN(v('vface'),2),vhead:pickN(v('vhead'),1),vbody:pickN(v('vbody'),1),
       vhand:[pick(v('vhand'))],vhair:maybe(v('vhair'),.5),vcam:['鏡頭固定不動'],vlock:[...MODES.vid.def().vlock]};
