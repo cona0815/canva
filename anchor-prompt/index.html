@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
-<!-- 主播描述詞產生器 v1.8 2026-12-02 · Cona 老師的資訊教室
+<!-- 主播描述詞產生器 v1.9 2026-12-07 · Cona 老師的資訊教室
      五年級 Canva 虛擬主播課：學生用勾選的方式組出描述詞，貼到 Canva 生成自己的主播，再讓主播動起來說話。
+     v1.9：② 讓主播說話新增「這段影片」：說話／不說話。不說話＝嘴巴一直閉著、安靜等待（眨眼、呼吸、微笑），給句子中間停頓的地方用，比靜止圖片自然
      v1.8：描述詞一定加上「不要穿短裙、不要露出大腿，裙子或褲子要過膝」；拿掉「鏡頭角度」，一律正面；背景預設「純色背景（方便去背）」，選主播類型不再自動換背景
      v1.7.1：生圖步驟改成到「夢想實驗室」→「工作室」，選模型和張數再按「產生」（首頁直接生成太慢）
      v1.7：描述詞一定會加上「頭頂、帽子、飾品完整在畫面裡，頭上方留空白，不要被裁切」和「畫面健康、適合國小學生、服裝端正不暴露」；
@@ -195,7 +196,8 @@ details.favs summary{cursor:pointer;color:var(--navy);font-weight:700}
           <li>點一下主播圖片，上方按「動畫」→ 左邊切到「照片」→「圖片轉影片」。</li>
           <li>選「自訂」，把描述詞貼進框裡，按「生成 5 秒影片」。</li>
           <li>影片<b>沒有聲音</b>：再加上文字轉語音，或自己錄的聲音。</li>
-          <li>一段影片只有 5 秒：講比較久就複製幾份接在一起；沒講話的地方放原本的圖片。</li>
+          <li><b>說話和不說話各做一段</b>：上面「這段影片」先選「說話」生成一段，再選「不說話」生成一段。</li>
+          <li>有聲音的地方放「說話」影片，句子中間停頓、沒聲音的地方放「不說話」影片。講比較久就把影片複製幾份接在一起。</li>
           <li>嘴巴沒動、臉變奇怪？按「重新產生」。每次都會用掉 AI 次數，不要一直按。</li>
         </ol>
         <div class="talk"><b>小提醒</b><br>動作勾太多，臉容易變形。說話的樣子選一個，其他各勾一兩個就好。</div>
@@ -214,7 +216,7 @@ details.favs summary{cursor:pointer;color:var(--navy);font-weight:700}
       </div>
     </aside>
   </div>
-  <footer>Cona 老師的資訊教室 · 主播描述詞產生器 v1.8 · 2026-12-02</footer>
+  <footer>Cona 老師的資訊教室 · 主播描述詞產生器 v1.9 · 2026-12-07</footer>
 </div>
 <div class="toast" id="toast"></div>
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="風格大圖">
@@ -337,7 +339,9 @@ const STICKER='Q 版貼紙小人', ANIMAL_CARD='動物主播';
 /* 選了風格「動物主播」就是動物主播（畫法固定日式 Q 版可愛），選其他風格就是人物 */
 const isAnimal=()=>one('style',data.img.sel)===ANIMAL_CARD;
 /* 人物才有的分類（男生女生、年紀、膚色、頭髮），動物主播時藏起來；動物種類只在選動物時出現 */
-const active=g=>mode!=='img'||!(g.human&&isAnimal())&&!(g.animalOnly&&!isAnimal());
+const IDLE='不說話（停頓、等待時用）';
+const isIdle=()=>one('vstate',data.vid.sel)===IDLE;
+const active=g=>mode==='img'?!(g.human&&isAnimal())&&!(g.animalOnly&&!isAnimal()):mode==='vid'?!(g.talkOnly&&isIdle()):true;
 const STYLE_IMG=Array.from({length:20},(_,i)=>String(i+1).padStart(2,'0'));
 const BG_OF={'新聞主播':'新聞攝影棚','體育主播':'體育攝影棚','氣象主播':'氣象台','美食節目主持人':'廚房攝影棚','旅遊節目主持人':'城市街景',
   '科學小主播':'科學實驗室','動物頻道主持人':'動物園','校園小記者':'教室','直播主':'直播房間','音樂節目主持人':'表演舞台',
@@ -360,7 +364,9 @@ const PERSON={zh:{kid:'小學生年紀的',teen:'國高中生年紀的'},
 /* ===== ② 讓主播說話（Canva「圖片轉影片」自訂） ===== */
 const NOBG='背景不要動';
 const G_VID=[
- {id:'vtalk',sec:'說話',t:'說話的樣子',single:true,req:true,wide:true,o:[
+ {id:'vstate',sec:'說話',t:'這段影片',hint:'說話和不說話各做一段',single:true,req:true,wide:true,o:[
+  ['說話','talking'],['不說話（停頓、等待時用）','not talking, quietly waiting','不說話']]},
+ {id:'vtalk',t:'說話的樣子',single:true,req:true,wide:true,talkOnly:true,o:[
   ['平穩播報','talking calmly and steadily like a news anchor','像新聞主播一樣平穩地播報'],
   ['開心熱情','talking cheerfully and enthusiastically','開心又熱情地說話'],
   ['溫柔親切','talking gently and warmly','溫柔親切地說話'],
@@ -427,7 +433,7 @@ const MODES={
  img:{G:()=>G_IMG,sub:'勾一勾，組出你的主播，再貼到 Canva「夢想實驗室」生成圖片。',title:'你的描述詞',freeEx:'臉上有小雀斑、拿著一本書',
    def:()=>{const d={kind:['新聞主播'],frame:['半身'],extra:['畫面不要出現文字',MOUTH,'角色在畫面中間']};d.bg=[PLAINBG];return d;}},
  vid:{G:()=>G_VID,sub:'先用 ① 做好主播圖片，再用這組描述詞，在 Canva「圖片轉影片」讓主播開口說話。',title:'動態描述詞',freeEx:'說到一半眨一下眼睛',
-   def:()=>({vtalk:['平穩播報'],vface:['自然眨眼'],vhead:['輕輕點頭'],vbody:['自然呼吸起伏'],vhand:['手不要動'],vcam:['鏡頭固定不動'],
+   def:()=>({vstate:['說話'],vtalk:['平穩播報'],vface:['自然眨眼'],vhead:['輕輕點頭'],vbody:['自然呼吸起伏'],vhand:['手不要動'],vcam:['鏡頭固定不動'],
      vlock:['臉和髮型不要變','衣服和飾品不要變',NOBG,'最後回到一開始的姿勢（好接下一段）','不要出現文字']})},
  edit:{G:editGroups,sub:'生成的主播只差一點點？選一個地方，組出「修改描述詞」，一次只改一項。',title:'修改描述詞',freeEx:'改成戴紅色的棒球帽',
    def:()=>({etarget:[],evalue:[]})}
@@ -457,6 +463,7 @@ function clean(){
     for(const g of gs){const ok=new Set(g.o.map(o=>o[0]));let a=(d.sel[g.id]||[]).filter(v=>ok.has(v));
       if(g.single)a=a.slice(0,1);if(g.max)a=a.slice(0,g.max);d.sel[g.id]=a;}}
   delete data.img.sel.who;
+  if(!(data.vid.sel.vstate||[]).length)data.vid.sel.vstate=['說話'];
 }
 
 /* 畫選項 */
@@ -592,7 +599,8 @@ function composeVid(){
   const v=id=>one(id), L=id=>list(id);
   if(lang==='zh'){
     const s=[];
-    s.push(`主播看著鏡頭，${v('vtalk')?zhOf('vtalk',v('vtalk')):'說話'}，嘴巴自然地一張一合，像正在講話。嘴巴開合的速度和一般人說話一樣，不要太快也不要太慢。`);
+    s.push(isIdle()?'主播看著鏡頭，嘴巴一直閉著，沒有在說話，安靜地微笑等待下一句，像在聽別人說話。'
+      :`主播看著鏡頭，${v('vtalk')?zhOf('vtalk',v('vtalk')):'說話'}，嘴巴自然地一張一合，像正在講話。嘴巴開合的速度和一般人說話一樣，不要太快也不要太慢。`);
     for(const id of ['vface','vhead','vbody'])if(L(id).length)s.push(L(id).join('、')+'。');
     if(v('vhand'))s.push(zhOf('vhand',v('vhand'))+'。');
     if(L('vhair').length)s.push(L('vhair').join('、')+'。');
@@ -604,7 +612,8 @@ function composeVid(){
     return s.join('');
   }
   const s=[];
-  s.push(`The anchor looks at the camera, ${v('vtalk')?enOf('vtalk',v('vtalk')):'talking'}, mouth opening and closing naturally as if speaking, at the same speed as a normal person talking, not too fast and not too slow.`);
+  s.push(isIdle()?'The anchor looks at the camera with the mouth closed the whole time, not talking, quietly smiling and waiting for the next line, as if listening.'
+    :`The anchor looks at the camera, ${v('vtalk')?enOf('vtalk',v('vtalk')):'talking'}, mouth opening and closing naturally as if speaking, at the same speed as a normal person talking, not too fast and not too slow.`);
   for(const id of ['vface','vhead','vbody','vhair','vbg'])if(L(id).length)s.push(cap(joinEn(L(id).map(x=>enOf(id,x))))+'.');
   if(v('vhand'))s.push(cap(enOf('vhand',v('vhand')))+'.');
   if(v('vcam'))s.push(cap(enOf('vcam',v('vcam')))+'.');
@@ -698,7 +707,7 @@ function random(){
     if(s.style[0]===STICKER)s.frame=['全身'];
     s.bg=[PLAINBG];data.img.sel=s;data.img.bgTouched=false;toast('換了一個新主播！不喜歡的地方再改');
   }else if(mode==='vid'){
-    data.vid.sel={vtalk:[pick(v('vtalk'))],vface:pickN(v('vface'),2),vhead:pickN(v('vhead'),1),vbody:pickN(v('vbody'),1),
+    data.vid.sel={vstate:[cur().sel.vstate&&cur().sel.vstate[0]||'說話'],vtalk:[pick(v('vtalk'))],vface:pickN(v('vface'),2),vhead:pickN(v('vhead'),1),vbody:pickN(v('vbody'),1),
       vhand:[pick(v('vhand'))],vhair:maybe(v('vhair'),.5),vcam:['鏡頭固定不動'],vlock:[...MODES.vid.def().vlock]};
     toast('換了一種說話方式！');
   }else{

@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
-<!-- 我是虛擬主播 v1.4 2026-11-30 · Cona 老師的資訊教室（五年級 Canva）
+<!-- 我是虛擬主播 v1.5 2026-12-07 · Cona 老師的資訊教室（五年級 Canva）
      流程：台詞稿（Google 文件副本）→ Google AI 模式寫台詞 → 改成自己的話 → 做主播外型（A 紙娃娃／B Canva 夢想實驗室）
            → 讓主播說話（A 說話 GIF／B 圖片轉影片）→ 配音 → 合成 → 檢查繳交
+     v1.5：新增第 5 步「打開老師的模板」（canva.link/yzzpejvltjacibz，使用範本、改檔名、放入主播），原本 5～8 步改成 6～9 步；
+           說話影片改成「說話、不說話」各做一段（對應主播描述詞產生器 v1.9）
      v1.4：B 路線生圖改成到「夢想實驗室」→「工作室」，選模型、張數 2、16:9 再按「產生」（首頁直接生成太慢）
      v1.3：修正滑鼠滾輪往下捲時頁面抖動、跳回去（快速連結列自動置中改成只橫向捲動）
      v1.2：修改小幫手在 Google AI 模式會把主播開場弄不見 → 每一句都寫明「開場要有節目名稱和主播名字、結尾要有謝謝收看」，
@@ -153,7 +155,7 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
   </header>
 
   <div class="progress">
-    <div class="prow"><div class="bar" aria-hidden="true"><i id="barFill"></i></div><span class="count" id="count">0 / 8</span></div>
+    <div class="prow"><div class="bar" aria-hidden="true"><i id="barFill"></i></div><span class="count" id="count">0 / 9</span></div>
     <nav class="stepnav" id="stepnav" aria-label="步驟快速連結"></nav>
   </div>
 
@@ -239,7 +241,7 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
     <!-- 4 -->
     <li class="step" id="step4" data-t="做主播">
       <div class="shead"><span class="num">4</span><h3>做出我的主播</h3><span class="seal">ON AIR</span></div>
-      <p>選一種做法（第 5 步會跟著你選的做法走）：</p>
+      <p>選一種做法（後面的步驟會跟著你選的做法走）：</p>
       <div class="routes" role="group" aria-label="主播做法">
         <button class="route" type="button" data-route="a" aria-pressed="true"><b>A 紙娃娃</b><small>自己一件一件搭配。會下載「說話 GIF」，嘴巴會跟著動。</small></button>
         <button class="route" type="button" data-route="b" aria-pressed="false"><b>B AI 生圖</b><small>用 Canva 夢想實驗室生成主播，再用「圖片轉影片」讓他說話。</small></button>
@@ -264,42 +266,59 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
           <li>不滿意可以在「你想要變更什麼？」打一個小地方請它改，一次只改一項。</li>
         </ol>
         <div class="btnrow"><a class="btn" href="../anchor-prompt/" target="_blank" rel="noopener">打開主播描述詞產生器</a></div>
-        <div class="tip">描述詞裡記得勾「嘴巴閉著」：主播沒說話時就是閉嘴的樣子，第 5 步的影片會讓嘴巴動起來。</div>
+        <div class="tip">描述詞裡記得勾「嘴巴閉著」：主播沒說話時就是閉嘴的樣子，第 6 步的影片會讓嘴巴動起來。</div>
       </div>
       <button class="donebtn" type="button">✓ 這一步完成了</button>
     </li>
 
     <!-- 5 -->
-    <li class="step" id="step5" data-t="讓他說話">
-      <div class="shead"><span class="num">5</span><h3>讓主播開口說話</h3><span class="seal">ON AIR</span></div>
+    <li class="step" id="step5" data-t="套用模板">
+      <div class="shead"><span class="num">5</span><h3>打開老師的模板</h3><span class="seal">ON AIR</span></div>
+      <p>主播影片要做在老師準備好的 Canva 模板裡，第 6～8 步都在這一份裡面做。</p>
+      <ol class="do">
+        <li>按下面的按鈕，打開老師的模板。</li>
+        <li>按畫面上的 <span class="ui">使用範本</span>，Canva 會幫你建立一份自己的。</li>
+        <li>左上角的檔名改成「<b>座號 姓名 虛擬主播</b>」，例如「05 王小明 虛擬主播」。</li>
+        <li>把第 4 步做好的主播放進來：</li>
+      </ol>
       <div class="rpanel" data-for="a">
-        <p><span class="rtag">A 紙娃娃</span>說話 GIF 已經做好了，嘴巴會一開一合。</p>
-        <ol class="do">
-          <li>Canva 首頁 → 建立設計 → <span class="ui">影片</span>（16:9）。</li>
-          <li>左邊 <span class="ui">上傳</span> → <span class="ui">上傳檔案</span> → 到解壓縮的資料夾，<span class="key">Ctrl</span>＋<span class="key">A</span> 全選 → 開啟。</li>
-          <li>先把 <b>閉嘴.png</b> 拖到畫面上，調好大小和位置。</li>
-        </ol>
-        <p>說話 GIF 要等第 6 步配好音，在第 7 步對著聲音放。</p>
-        <div class="btnrow"><a class="btn ghost" href="../avatar-maker/guide.html" target="_blank" rel="noopener">看詳細圖解：主播包放進 Canva</a></div>
+        <p><span class="rtag">A 紙娃娃</span>左邊 <span class="ui">上傳</span> → <span class="ui">上傳檔案</span> → 到解壓縮的資料夾，<span class="key">Ctrl</span>＋<span class="key">A</span> 全選 → 開啟。先把 <b>閉嘴.png</b> 拖到畫面上，調好大小和位置。</p>
       </div>
       <div class="rpanel" data-for="b" hidden>
-        <p><span class="rtag">B AI 生圖</span>用 Canva 把主播圖片變成 5 秒的說話影片。</p>
-        <ol class="do">
-          <li>在主播描述詞產生器按 <span class="ui">② 讓主播說話</span>，選好說話的樣子，按 <span class="ui">複製描述詞</span>。</li>
-          <li>回到 Canva，點一下主播圖片，上方按 <span class="ui">動畫</span>。</li>
-          <li>左邊切到 <span class="ui">照片</span>，點 <span class="ui">圖片轉影片</span>。</li>
-          <li>選 <span class="ui">自訂</span>，把描述詞貼進「描述你理想中的動態效果」，按 <span class="ui">生成 5 秒影片</span>。</li>
-          <li>等它「努力轉換影像中⋯」，出現「產生完成」後按 <span class="ui">播放</span> 看看。嘴巴有動就按 <span class="ui">完成</span>；沒動就按 <span class="ui">重新產生</span>。</li>
-          <li>想換背景：點影片，上方按 <span class="ui">背景移除工具</span>，再把它放到新聞台背景前面。</li>
-        </ol>
-        <div class="tip">做好的影片沒有聲音，大約 5 秒。講比較久的話，第 7 步會把它複製幾份接起來。每按一次生成都會用掉 AI 次數，不要一直按。</div>
+        <p><span class="rtag">B AI 生圖</span>回到夢想實驗室「在編輯器中開啟」的那一份，點主播圖片按 <span class="key">Ctrl</span>＋<span class="key">C</span>；回到你的模板按 <span class="key">Ctrl</span>＋<span class="key">V</span> 貼上，調好大小和位置。</p>
       </div>
+      <div class="btnrow"><a class="btn sun" href="https://canva.link/yzzpejvltjacibz" target="_blank" rel="noopener">開啟老師的模板</a></div>
+      <div class="tip">模板只要套用一次。下次上課到 Canva 首頁的「最近的設計」找你自己的那一份，不要再按連結重新建一份。</div>
       <button class="donebtn" type="button">✓ 這一步完成了</button>
     </li>
 
     <!-- 6 -->
-    <li class="step" id="step6" data-t="配音">
-      <div class="shead"><span class="num">6</span><h3>幫主播配音</h3><span class="seal">ON AIR</span></div>
+    <li class="step" id="step6" data-t="讓他說話">
+      <div class="shead"><span class="num">6</span><h3>讓主播開口說話</h3><span class="seal">ON AIR</span></div>
+      <div class="rpanel" data-for="a">
+        <p><span class="rtag">A 紙娃娃</span>說話 GIF 已經做好了，嘴巴會一開一合。</p>
+        <p>主播包已經在第 5 步上傳到你的模板了。說話 GIF 要等第 7 步配好音，在第 8 步對著聲音放。</p>
+        <div class="btnrow"><a class="btn ghost" href="../avatar-maker/guide.html" target="_blank" rel="noopener">看詳細圖解：主播包放進 Canva</a></div>
+      </div>
+      <div class="rpanel" data-for="b" hidden>
+        <p><span class="rtag">B AI 生圖</span>用 Canva 把模板裡的主播圖片變成 5 秒的影片。<b>說話、不說話各做一段</b>：講話的地方用說話影片，句子中間停頓的地方用不說話影片。</p>
+        <ol class="do">
+          <li>在主播描述詞產生器按 <span class="ui">② 讓主播說話</span>，「這段影片」選 <span class="ui">說話</span>，選好說話的樣子，按 <span class="ui">複製描述詞</span>。</li>
+          <li>回到 Canva，點一下主播圖片，上方按 <span class="ui">動畫</span>。</li>
+          <li>左邊切到 <span class="ui">照片</span>，點 <span class="ui">圖片轉影片</span>。</li>
+          <li>選 <span class="ui">自訂</span>，把描述詞貼進「描述你理想中的動態效果」，按 <span class="ui">生成 5 秒影片</span>。</li>
+          <li>等它「努力轉換影像中⋯」，出現「產生完成」後按 <span class="ui">播放</span> 看看。嘴巴有動就按 <span class="ui">完成</span>；沒動就按 <span class="ui">重新產生</span>。</li>
+          <li>再做一段「不說話」：先把主播圖片複製一張（<span class="key">Ctrl</span>＋<span class="key">D</span>），描述詞產生器「這段影片」改選 <span class="ui">不說話</span>，複製描述詞，照上面 2～5 再做一次。</li>
+          <li>想換背景：點影片，上方按 <span class="ui">背景移除工具</span>，再把它放到新聞台背景前面。</li>
+        </ol>
+        <div class="tip">做好的影片沒有聲音，大約 5 秒。講比較久的話，第 8 步會把它複製幾份接起來。每按一次生成都會用掉 AI 次數，不要一直按。</div>
+      </div>
+      <button class="donebtn" type="button">✓ 這一步完成了</button>
+    </li>
+
+    <!-- 7 -->
+    <li class="step" id="step7" data-t="配音">
+      <div class="shead"><span class="num">7</span><h3>幫主播配音</h3><span class="seal">ON AIR</span></div>
       <ol class="do">
         <li>左邊點 <span class="ui">應用程式</span>，找 <span class="ui">文字轉語音</span>。</li>
         <li>從台詞稿<b>一次複製一行</b>貼上去，加到設計裡；再做下一行。一行一段聲音，之後比較好對嘴，也好剪掉停頓。</li>
@@ -310,9 +329,9 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
       <button class="donebtn" type="button">✓ 這一步完成了</button>
     </li>
 
-    <!-- 7 -->
-    <li class="step" id="step7" data-t="合成影片">
-      <div class="shead"><span class="num">7</span><h3>合成主播影片</h3><span class="seal">ON AIR</span></div>
+    <!-- 8 -->
+    <li class="step" id="step8" data-t="合成影片">
+      <div class="shead"><span class="num">8</span><h3>合成主播影片</h3><span class="seal">ON AIR</span></div>
       <div class="rpanel" data-for="a">
         <p><span class="rtag">A 紙娃娃</span></p>
         <ol class="do">
@@ -325,8 +344,8 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
       <div class="rpanel" data-for="b" hidden>
         <p><span class="rtag">B AI 生圖</span></p>
         <ol class="do">
-          <li>把說話影片放在有聲音的地方。聲音比 5 秒長，就把影片複製（<span class="key">Ctrl</span>＋<span class="key">D</span>）幾份接在後面。</li>
-          <li>沒有聲音的地方，放原本那張閉嘴的主播圖片，大小位置要和影片一樣。</li>
+          <li>把<b>說話影片</b>放在有聲音的地方。聲音比 5 秒長，就把影片複製（<span class="key">Ctrl</span>＋<span class="key">D</span>）幾份接在後面。</li>
+          <li>沒有聲音、句子中間停頓的地方，放<b>不說話影片</b>（沒做的話放原本那張閉嘴的主播圖片），大小位置要和說話影片一樣。</li>
           <li>影片太長就用 <span class="key">S</span> 分割，刪掉多出來的部分，讓嘴巴跟著聲音停。</li>
         </ol>
       </div>
@@ -339,9 +358,9 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
       <button class="donebtn" type="button">✓ 這一步完成了</button>
     </li>
 
-    <!-- 8 -->
-    <li class="step" id="step8" data-t="檢查繳交">
-      <div class="shead"><span class="num">8</span><h3>播放檢查，繳交作品</h3><span class="seal">ON AIR</span></div>
+    <!-- 9 -->
+    <li class="step" id="step9" data-t="檢查繳交">
+      <div class="shead"><span class="num">9</span><h3>播放檢查，繳交作品</h3><span class="seal">ON AIR</span></div>
       <p>從頭播放一次，檢查：</p>
       <div class="chips" id="checks" role="group" aria-label="檢查項目"></div>
       <ol class="do" style="margin-top:10px">
@@ -361,7 +380,7 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
       <li>圖片轉影片沒有聲音；Canva 說明臉部的動作不一定穩定，嘴巴沒動就重新產生一次。</li>
     </ol>
   </details>
-  <footer><a href="../">← 回 Canva 課程首頁</a>　·　Cona 老師的資訊教室 · 我是虛擬主播 v1.4 · 2026-11-30</footer>
+  <footer><a href="../">← 回 Canva 課程首頁</a>　·　Cona 老師的資訊教室 · 我是虛擬主播 v1.5 · 2026-12-07</footer>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -376,11 +395,13 @@ const SHOW_OF=c=>/足球|籃球|棒球|運動/.test(c)?'體育新聞':/韓團|�
 const LENS=[['30 秒',30,130],['60 秒',60,250]];
 const TONES=[['專業穩重','專業又穩重'],['活潑熱情','活潑又熱情'],['溫柔親切','溫柔又親切'],['幽默有趣','幽默有趣']];
 const CHECKS=['嘴巴有跟著聲音動','沒講話時主播閉嘴','聲音聽得清楚','人名數字都正確','有節目名稱和主播名字','影片不超過規定時間'];
-const STEPS=8, KEY='dq-vtuber-v1';
+const STEPS=9, KEY='dq-vtuber-v1';
 const $=id=>document.getElementById(id);
 let st={done:[],route:'a',cat:'',topic:'',showType:'',showTouched:false,show:'',anchor:'',len:30,tone:'活潑熱情',checks:[]};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st=Object.assign(st,s);}catch(e){}
 if(st.len!==30&&st.len!==60)st.len=30;
+/* v1.5：新增第 5 步，舊紀錄裡完成的第 5～8 步往後移一格 */
+if(!st.v15){st.done=(st.done||[]).map(k=>k>=5?k+1:k);st.v15=1;}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800);}
 async function copyText(t,ok){
