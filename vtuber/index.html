@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
-<!-- 我是虛擬主播 v1.5 2026-12-07 · Cona 老師的資訊教室（五年級 Canva）
+<!-- 我是虛擬主播 v1.5.1 2026-12-07 · Cona 老師的資訊教室（五年級 Canva）
      流程：台詞稿（Google 文件副本）→ Google AI 模式寫台詞 → 改成自己的話 → 做主播外型（A 紙娃娃／B Canva 夢想實驗室）
            → 讓主播說話（A 說話 GIF／B 圖片轉影片）→ 配音 → 合成 → 檢查繳交
+     v1.5.1：第 6 步配合描述詞產生器 v1.9.1 的大按鈕（🗣️ 說話的影片／🤫 不說話的影片）改寫
      v1.5：新增第 5 步「打開老師的模板」（canva.link/yzzpejvltjacibz，使用範本、改檔名、放入主播），原本 5～8 步改成 6～9 步；
            說話影片改成「說話、不說話」各做一段（對應主播描述詞產生器 v1.9）
      v1.4：B 路線生圖改成到「夢想實驗室」→「工作室」，選模型、張數 2、16:9 再按「產生」（首頁直接生成太慢）
@@ -303,12 +304,12 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
       <div class="rpanel" data-for="b" hidden>
         <p><span class="rtag">B AI 生圖</span>用 Canva 把模板裡的主播圖片變成 5 秒的影片。<b>說話、不說話各做一段</b>：講話的地方用說話影片，句子中間停頓的地方用不說話影片。</p>
         <ol class="do">
-          <li>在主播描述詞產生器按 <span class="ui">② 讓主播說話</span>，「這段影片」選 <span class="ui">說話</span>，選好說話的樣子，按 <span class="ui">複製描述詞</span>。</li>
+          <li>在主播描述詞產生器按 <span class="ui">② 讓主播說話</span>，按上方的大按鈕 <span class="ui">🗣️ 說話的影片</span>，選好說話的樣子，按 <span class="ui">複製描述詞</span>。</li>
           <li>回到 Canva，點一下主播圖片，上方按 <span class="ui">動畫</span>。</li>
           <li>左邊切到 <span class="ui">照片</span>，點 <span class="ui">圖片轉影片</span>。</li>
           <li>選 <span class="ui">自訂</span>，把描述詞貼進「描述你理想中的動態效果」，按 <span class="ui">生成 5 秒影片</span>。</li>
           <li>等它「努力轉換影像中⋯」，出現「產生完成」後按 <span class="ui">播放</span> 看看。嘴巴有動就按 <span class="ui">完成</span>；沒動就按 <span class="ui">重新產生</span>。</li>
-          <li>再做一段「不說話」：先把主播圖片複製一張（<span class="key">Ctrl</span>＋<span class="key">D</span>），描述詞產生器「這段影片」改選 <span class="ui">不說話</span>，複製描述詞，照上面 2～5 再做一次。</li>
+          <li>再做一段「不說話」：先把主播圖片複製一張（<span class="key">Ctrl</span>＋<span class="key">D</span>），描述詞產生器改按 <span class="ui">🤫 不說話的影片</span>，複製描述詞，照上面 2～5 再做一次。</li>
           <li>想換背景：點影片，上方按 <span class="ui">背景移除工具</span>，再把它放到新聞台背景前面。</li>
         </ol>
         <div class="tip">做好的影片沒有聲音，大約 5 秒。講比較久的話，第 8 步會把它複製幾份接起來。每按一次生成都會用掉 AI 次數，不要一直按。</div>
@@ -380,7 +381,7 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
       <li>圖片轉影片沒有聲音；Canva 說明臉部的動作不一定穩定，嘴巴沒動就重新產生一次。</li>
     </ol>
   </details>
-  <footer><a href="../">← 回 Canva 課程首頁</a>　·　Cona 老師的資訊教室 · 我是虛擬主播 v1.5 · 2026-12-07</footer>
+  <footer><a href="../">← 回 Canva 課程首頁</a>　·　Cona 老師的資訊教室 · 我是虛擬主播 v1.5.1 · 2026-12-07</footer>
 </div>
 <div class="toast" id="toast"></div>
 

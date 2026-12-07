@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
-<!-- 主播描述詞產生器 v1.9 2026-12-07 · Cona 老師的資訊教室
+<!-- 主播描述詞產生器 v1.9.1 2026-12-07 · Cona 老師的資訊教室
      五年級 Canva 虛擬主播課：學生用勾選的方式組出描述詞，貼到 Canva 生成自己的主播，再讓主播動起來說話。
+     v1.9.1：「說話／不說話」改成 ② 下方兩顆大按鈕（🗣️ 說話的影片／🤫 不說話的影片），小朋友看得清楚
      v1.9：② 讓主播說話新增「這段影片」：說話／不說話。不說話＝嘴巴一直閉著、安靜等待（眨眼、呼吸、微笑），給句子中間停頓的地方用，比靜止圖片自然
      v1.8：描述詞一定加上「不要穿短裙、不要露出大腿，裙子或褲子要過膝」；拿掉「鏡頭角度」，一律正面；背景預設「純色背景（方便去背）」，選主播類型不再自動換背景
      v1.7.1：生圖步驟改成到「夢想實驗室」→「工作室」，選模型和張數再按「產生」（首頁直接生成太慢）
@@ -121,6 +122,16 @@ footer{color:var(--muted);font-size:12px;text-align:right}
 .rule-line{margin:8px 0 0;font-size:13px;font-weight:700;color:var(--live);background:rgba(226,59,59,.1);border-radius:8px;padding:4px 8px}
 .no.rule{border-left-color:var(--live);background:rgba(226,59,59,.12);border-radius:0 8px 8px 0;padding:6px 10px;color:var(--ink)}
 .no.rule b:first-child{display:block;color:var(--live)}
+.vsw{flex-basis:100%;display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
+.vsw[hidden]{display:none}
+.vsw-q{align-self:center;font-weight:700;color:var(--navy);font-size:17px}
+.vsw button{flex:1;min-width:200px;display:flex;align-items:center;gap:10px;border:3px solid var(--line);background:var(--paper);color:var(--ink);border-radius:16px;padding:8px 16px;cursor:pointer;font:inherit;font-size:21px;font-weight:700;text-align:left}
+.vsw button .em{font-size:30px;line-height:1}
+.vsw button small{margin-left:auto;font-size:14px;font-weight:500;color:var(--muted)}
+.vsw button[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:var(--paper)}
+.vsw button[aria-pressed="true"] small{color:var(--paper);opacity:.85}
+.vsw button[data-v="說話"][aria-pressed="true"]{border-color:var(--live);background:var(--live)}
+.vsw button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .grp .note{color:var(--muted);font-size:13px;margin:6px 0 0}
 details.favs{margin-top:8px;font-size:14px}
 details.favs summary{cursor:pointer;color:var(--navy);font-weight:700}
@@ -152,6 +163,11 @@ details.favs summary{cursor:pointer;color:var(--navy);font-weight:700}
       <button class="mode" data-m="img" aria-pressed="true">① 生成主播圖片</button>
       <button class="mode" data-m="vid" aria-pressed="false">② 讓主播說話</button>
       <button class="mode" data-m="edit" aria-pressed="false">③ 修改一個地方</button>
+    </div>
+    <div class="vsw" id="vsw" role="group" aria-label="這段影片要說話嗎" hidden>
+      <span class="vsw-q">這段影片要</span>
+      <button type="button" data-v="說話"><span class="em">🗣️</span>說話的影片<small>有聲音的地方用</small></button>
+      <button type="button" data-v="不說話（停頓、等待時用）"><span class="em">🤫</span>不說話的影片<small>停頓、等待時用</small></button>
     </div>
   </header>
   <div class="main">
@@ -196,7 +212,7 @@ details.favs summary{cursor:pointer;color:var(--navy);font-weight:700}
           <li>點一下主播圖片，上方按「動畫」→ 左邊切到「照片」→「圖片轉影片」。</li>
           <li>選「自訂」，把描述詞貼進框裡，按「生成 5 秒影片」。</li>
           <li>影片<b>沒有聲音</b>：再加上文字轉語音，或自己錄的聲音。</li>
-          <li><b>說話和不說話各做一段</b>：上面「這段影片」先選「說話」生成一段，再選「不說話」生成一段。</li>
+          <li><b>說話和不說話各做一段</b>：上方先按「🗣️ 說話的影片」生成一段，再按「🤫 不說話的影片」生成一段。</li>
           <li>有聲音的地方放「說話」影片，句子中間停頓、沒聲音的地方放「不說話」影片。講比較久就把影片複製幾份接在一起。</li>
           <li>嘴巴沒動、臉變奇怪？按「重新產生」。每次都會用掉 AI 次數，不要一直按。</li>
         </ol>
@@ -216,7 +232,7 @@ details.favs summary{cursor:pointer;color:var(--navy);font-weight:700}
       </div>
     </aside>
   </div>
-  <footer>Cona 老師的資訊教室 · 主播描述詞產生器 v1.9 · 2026-12-07</footer>
+  <footer>Cona 老師的資訊教室 · 主播描述詞產生器 v1.9.1 · 2026-12-07</footer>
 </div>
 <div class="toast" id="toast"></div>
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="風格大圖">
@@ -364,9 +380,9 @@ const PERSON={zh:{kid:'小學生年紀的',teen:'國高中生年紀的'},
 /* ===== ② 讓主播說話（Canva「圖片轉影片」自訂） ===== */
 const NOBG='背景不要動';
 const G_VID=[
- {id:'vstate',sec:'說話',t:'這段影片',hint:'說話和不說話各做一段',single:true,req:true,wide:true,o:[
+ {id:'vstate',bar:true,t:'這段影片',hint:'說話和不說話各做一段',single:true,req:true,wide:true,o:[
   ['說話','talking'],['不說話（停頓、等待時用）','not talking, quietly waiting','不說話']]},
- {id:'vtalk',t:'說話的樣子',single:true,req:true,wide:true,talkOnly:true,o:[
+ {id:'vtalk',sec:'說話',t:'說話的樣子',single:true,req:true,wide:true,talkOnly:true,o:[
   ['平穩播報','talking calmly and steadily like a news anchor','像新聞主播一樣平穩地播報'],
   ['開心熱情','talking cheerfully and enthusiastically','開心又熱情地說話'],
   ['溫柔親切','talking gently and warmly','溫柔親切地說話'],
@@ -490,6 +506,7 @@ function build(){
   }
   let n=0;
   G().forEach(g=>{
+    if(g.bar)return;   /* 說話／不說話：放在上方大按鈕，不放在選項區 */
     if(g.sec){const s=document.createElement('div');s.className='sec';s.textContent=g.sec;box.appendChild(s);}
     n++;
     const d=document.createElement('div');d.className='grp'+(g.wide?' wide':'')+(g.single?' single':'');d.id='g-'+g.id;
@@ -659,6 +676,8 @@ function update(){
     el.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',a.includes(b.dataset.v)?'true':'false'));
     el.classList.toggle('need',!!g.req&&!a.length&&!(g.id==='evalue'&&freeTxt()));
   }
+  $('vsw').hidden=mode!=='vid';
+  document.querySelectorAll('#vsw button').forEach(b=>b.setAttribute('aria-pressed',one('vstate',data.vid.sel)===b.dataset.v?'true':'false'));
   if($('free').value!==cur().free)$('free').value=cur().free;
   $('lzh').setAttribute('aria-pressed',lang==='zh');$('len').setAttribute('aria-pressed',lang==='en');
   const miss=missing().map(g=>g.t);
@@ -723,6 +742,8 @@ $('bRand').addEventListener('click',random);
 $('bClear').addEventListener('click',()=>{data[mode]={sel:MODES[mode].def(),free:'',bgTouched:false};if(mode==='edit')build();update();toast('已經清除，重新選吧');});
 $('lzh').addEventListener('click',()=>{lang='zh';update();});
 $('len').addEventListener('click',()=>{lang='en';update();});
+document.querySelectorAll('#vsw button').forEach(b=>b.addEventListener('click',()=>{data.vid.sel.vstate=[b.dataset.v];update();
+  toast(b.dataset.v==='說話'?'做「說話」的影片':'做「不說話」的影片：嘴巴一直閉著');}));
 document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.m===mode)return;mode=b.dataset.m;$('opts').scrollTop=0;build();update();}));
 
 $('lbClose').addEventListener('click',()=>$('lightbox').hidden=true);
