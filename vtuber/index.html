@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
-<!-- 我是虛擬主播 v1.10 2026-12-17 · Cona 老師的資訊教室（五年級 Canva）
+<!-- 我是虛擬主播 v1.11 2026-12-17 · Cona 老師的資訊教室（五年級 Canva）
      流程：台詞稿（Google 文件副本）→ Google AI 模式寫台詞 → 改成自己的話 → 做主播外型（A 紙娃娃／B Canva 夢想實驗室）
            → 讓主播說話（A 說話 GIF／B 圖片轉影片）→ 配音 → 合成 → 檢查繳交
+     v1.11：第 6 步 B 加「圖片轉影片 使用說明與除錯」（依 Canva 說明：去背圖、尺寸、皇冠素材、5 秒無聲、會取代原圖、教育版預設關閉、AI 額度）
      v1.10：B 路線不做「不說話」影片了：只做一段說話影片，停頓的地方放原本閉嘴的主播圖片（先複製一張留著）
      v1.9：第 6 步 B 直接寫上說話、不說話的描述詞（和主播描述詞產生器 v1.10 一樣），按「複製」就好，不用再開描述詞產生器
      v1.8：「幫主播配音」獨立成第 8 步，第 7 步只做片頭音樂；原本 8～9 步改成 9～10 步（共 10 步，舊的完成紀錄自動往後移）
@@ -139,6 +140,11 @@ ol.do li{margin:.25em 0}
 .vp{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--sun-soft);border-radius:12px;padding:10px 12px;margin:6px 0 4px}
 .vp .ptxt{flex:1;min-width:14em;font-size:16px;line-height:1.7}
 .vp .ptxt b{display:block;font-size:15px;color:var(--navy)}
+details.trouble{border:2px solid var(--live);border-radius:14px;padding:8px 14px;margin:10px 0;background:var(--paper)}
+details.trouble summary{cursor:pointer;font-weight:700;color:var(--live);font-size:17px}
+details.trouble h5{margin:10px 0 2px;font-size:16px;color:var(--navy)}
+details.trouble ul{margin:0;padding-left:1.3em;font-size:16px}
+details.trouble li{margin:.15em 0}
 
 /* timer */
 .timer{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:var(--navy-soft);border-radius:14px;padding:12px 14px;margin:10px 0}
@@ -338,6 +344,29 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
           <li>想換背景：點影片，上方按 <span class="ui">背景移除工具</span>，再把它放到新聞台背景前面。</li>
         </ol>
         <div class="tip">做好的影片沒有聲音，大約 5 秒。講比較久的話，第 9 步會把它複製幾份接起來。每按一次生成都會用掉 AI 次數，不要一直按。</div>
+        <details class="trouble">
+          <summary>🛠️ 圖片轉影片 使用說明與除錯（卡住了點這裡）</summary>
+          <h5>找不到「圖片轉影片」</h5>
+          <ul>
+            <li>先<b>點一下主播圖片</b>，要選到圖片本身，不是背景或文字。</li>
+            <li>上方 <span class="ui">動畫</span> → 左邊 <span class="ui">照片</span> → <span class="ui">圖片轉影片</span>；也可以從上方 <span class="ui">編輯</span> → <span class="ui">工具</span> 裡面找。</li>
+            <li>都找不到：學校的 Canva 教育版帳號預設沒有開這個功能，請舉手告訴老師。</li>
+          </ul>
+          <h5>按了不能用、一直失敗</h5>
+          <ul>
+            <li><b>去背過的圖（透明背景）不適合</b>：先用還沒去背的主播圖做影片，做好之後再用 <span class="ui">背景移除工具</span>。</li>
+            <li>圖片太小（小於 256×224）或太扁、太長，都不能用。</li>
+            <li>有皇冠的付費素材不能用。</li>
+            <li>出現 AI 次數用完：每個月的 AI 額度用完了，下個月才會恢復，請找老師。</li>
+          </ul>
+          <h5>做出來不滿意</h5>
+          <ul>
+            <li>嘴巴沒動、臉變形：按 <span class="ui">重新產生</span>，再試一次就好；還是不行，先用閉嘴的主播圖片，再問老師。</li>
+            <li>描述詞要用上面複製的那一段，不要自己加很多動作，動作越多越容易變形。</li>
+            <li>影片只有 5 秒、沒有聲音：這是正常的。聲音在第 8 步配，太短就在第 9 步複製幾份接起來。</li>
+            <li>原本的主播圖片不見了：做好的影片會<b>取代原本的圖片</b>，所以第 1 點要先複製一張。忘了的話，按 <span class="key">Ctrl</span>＋<span class="key">Z</span> 復原，或從 <span class="ui">上傳</span> 再放一次。</li>
+          </ul>
+        </details>
       </div>
       <button class="donebtn" type="button">✓ 這一步完成了</button>
     </li>
@@ -424,7 +453,7 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
       <li>圖片轉影片沒有聲音；Canva 說明臉部的動作不一定穩定，嘴巴沒動就重新產生一次。</li>
     </ol>
   </details>
-  <footer><a href="../">← 回 Canva 課程首頁</a>　·　Cona 老師的資訊教室 · 我是虛擬主播 v1.10 · 2026-12-17</footer>
+  <footer><a href="../">← 回 Canva 課程首頁</a>　·　Cona 老師的資訊教室 · 我是虛擬主播 v1.11 · 2026-12-17</footer>
 </div>
 <div class="toast" id="toast"></div>
 
