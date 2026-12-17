@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
-<!-- 我是虛擬主播 v1.5.4 2026-12-16 · Cona 老師的資訊教室（五年級 Canva）
+<!-- 我是虛擬主播 v1.5.5 2026-12-17 · Cona 老師的資訊教室（五年級 Canva）
      流程：台詞稿（Google 文件副本）→ Google AI 模式寫台詞 → 改成自己的話 → 做主播外型（A 紙娃娃／B Canva 夢想實驗室）
            → 讓主播說話（A 說話 GIF／B 圖片轉影片）→ 配音 → 合成 → 檢查繳交
+     v1.5.5：和補課導覽表 v1.2 同步：B 路線改叫「Canva 夢想實驗室的 AI 生圖」；只改一個地方用描述詞產生器 ③；第 6 步 A 提醒 GIF 停頓沒嘴巴要重新下載（紙娃娃 v1.11 已修好）
      v1.5.4：開頭加上「補課的同學看這裡」按鈕，連到補課導覽表（catchup.html）
      v1.5.3：第 7、8 步加上「以影片格式編輯（1 頁）」：模板是簡報，放主播的那一頁單獨變成影片，才有時間軸剪聲音
      v1.5.2：第 6 步配合描述詞產生器 v1.10：說話／不說話的描述詞固定，不用選說話的樣子
@@ -251,7 +252,7 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
       <p>選一種做法（後面的步驟會跟著你選的做法走）：</p>
       <div class="routes" role="group" aria-label="主播做法">
         <button class="route" type="button" data-route="a" aria-pressed="true"><b>A 紙娃娃</b><small>自己一件一件搭配。會下載「說話 GIF」，嘴巴會跟著動。</small></button>
-        <button class="route" type="button" data-route="b" aria-pressed="false"><b>B AI 生圖</b><small>用 Canva 夢想實驗室生成主播，再用「圖片轉影片」讓他說話。</small></button>
+        <button class="route" type="button" data-route="b" aria-pressed="false"><b>B Canva 夢想實驗室的 AI 生圖</b><small>用 Canva 夢想實驗室生成主播，再用「圖片轉影片」讓他說話。</small></button>
       </div>
       <div class="rpanel" data-for="a">
         <ol class="do">
@@ -270,7 +271,7 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
           <li>左上角選<b>模型</b>（照老師說的選，例如 GPT Image 2.5 Flare）。</li>
           <li>把描述詞貼進框框，下面的<b>張數選 2</b>、比例選 <span class="ui">16:9</span>，按 <span class="ui">產生</span>。</li>
           <li>從生成的圖裡點一張最喜歡的，點開後按右上角 <span class="ui">在編輯器中開啟</span>。</li>
-          <li>不滿意可以在「你想要變更什麼？」打一個小地方請它改，一次只改一項。</li>
+          <li>不滿意可以在「你想要變更什麼？」打一個小地方請它改，一次只改一項。描述詞可以用主播描述詞產生器的 <span class="ui">③ 修改一個地方</span>。</li>
         </ol>
         <div class="btnrow"><a class="btn" href="../anchor-prompt/" target="_blank" rel="noopener">打開主播描述詞產生器</a></div>
         <div class="tip">描述詞裡記得勾「嘴巴閉著」：主播沒說話時就是閉嘴的樣子，第 6 步的影片會讓嘴巴動起來。</div>
@@ -292,7 +293,7 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
         <p><span class="rtag">A 紙娃娃</span>左邊 <span class="ui">上傳</span> → <span class="ui">上傳檔案</span> → 到解壓縮的資料夾，<span class="key">Ctrl</span>＋<span class="key">A</span> 全選 → 開啟。先把 <b>閉嘴.png</b> 拖到畫面上，調好大小和位置。</p>
       </div>
       <div class="rpanel" data-for="b" hidden>
-        <p><span class="rtag">B AI 生圖</span>回到夢想實驗室「在編輯器中開啟」的那一份，點主播圖片按 <span class="key">Ctrl</span>＋<span class="key">C</span>；回到你的模板按 <span class="key">Ctrl</span>＋<span class="key">V</span> 貼上，調好大小和位置。</p>
+        <p><span class="rtag">B Canva 夢想實驗室的 AI 生圖</span>回到夢想實驗室「在編輯器中開啟」的那一份，點主播圖片按 <span class="key">Ctrl</span>＋<span class="key">C</span>；回到你的模板按 <span class="key">Ctrl</span>＋<span class="key">V</span> 貼上，調好大小和位置。</p>
       </div>
       <div class="btnrow"><a class="btn sun" href="https://canva.link/yzzpejvltjacibz" target="_blank" rel="noopener">開啟老師的模板</a></div>
       <div class="tip">模板只要套用一次。下次上課到 Canva 首頁的「最近的設計」找你自己的那一份，不要再按連結重新建一份。</div>
@@ -305,10 +306,11 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
       <div class="rpanel" data-for="a">
         <p><span class="rtag">A 紙娃娃</span>說話 GIF 已經做好了，嘴巴會一開一合。</p>
         <p>主播包已經在第 5 步上傳到你的模板了。說話 GIF 要等第 7 步配好音，在第 8 步對著聲音放。</p>
+        <div class="tip">GIF 停頓的時候主播沒有嘴巴？那是舊版的圖。打開紙娃娃角色產生器（角色還在），重新按 <span class="ui">只要說話 GIF</span> 或 <span class="ui">下載主播包（zip）</span>，換成新的 GIF。</div>
         <div class="btnrow"><a class="btn ghost" href="../avatar-maker/guide.html" target="_blank" rel="noopener">看詳細圖解：主播包放進 Canva</a></div>
       </div>
       <div class="rpanel" data-for="b" hidden>
-        <p><span class="rtag">B AI 生圖</span>用 Canva 把模板裡的主播圖片變成 5 秒的影片。<b>說話、不說話各做一段</b>：講話的地方用說話影片，句子中間停頓的地方用不說話影片。</p>
+        <p><span class="rtag">B Canva 夢想實驗室的 AI 生圖</span>用 Canva 把模板裡的主播圖片變成 5 秒的影片。<b>說話、不說話各做一段</b>：講話的地方用說話影片，句子中間停頓的地方用不說話影片。</p>
         <ol class="do">
           <li>在主播描述詞產生器按 <span class="ui">② 讓主播說話</span>，按上方的大按鈕 <span class="ui">🗣️ 說話的影片</span>，再按 <span class="ui">複製描述詞</span>（不用勾選）。</li>
           <li>回到 Canva，點一下主播圖片，上方按 <span class="ui">動畫</span>。</li>
@@ -351,7 +353,7 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
         </ol>
       </div>
       <div class="rpanel" data-for="b" hidden>
-        <p><span class="rtag">B AI 生圖</span></p>
+        <p><span class="rtag">B Canva 夢想實驗室的 AI 生圖</span></p>
         <ol class="do">
           <li>把<b>說話影片</b>放在有聲音的地方。聲音比 5 秒長，就把影片複製（<span class="key">Ctrl</span>＋<span class="key">D</span>）幾份接在後面。</li>
           <li>沒有聲音、句子中間停頓的地方，放<b>不說話影片</b>（沒做的話放原本那張閉嘴的主播圖片），大小位置要和說話影片一樣。</li>
@@ -389,7 +391,7 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
       <li>圖片轉影片沒有聲音；Canva 說明臉部的動作不一定穩定，嘴巴沒動就重新產生一次。</li>
     </ol>
   </details>
-  <footer><a href="../">← 回 Canva 課程首頁</a>　·　Cona 老師的資訊教室 · 我是虛擬主播 v1.5.4 · 2026-12-16</footer>
+  <footer><a href="../">← 回 Canva 課程首頁</a>　·　Cona 老師的資訊教室 · 我是虛擬主播 v1.5.5 · 2026-12-17</footer>
 </div>
 <div class="toast" id="toast"></div>
 
