@@ -7,6 +7,8 @@
      這個檔案是 tools/build.py 由 src/app.html 產生的，要改請改 src/app.html 再執行：python tools/build.py
      v0.5：改用 AI 畫的圖（Codex 生圖、tools/make_raster_pack.py 拆圖層），畫風只留老師選的三種：日式可愛、日式漫畫、韓系貼圖；
            canvas 疊圖，膚色、髮色、衣服、褲子、鞋子用程式換色；舊的 SVG 版保留在 紙娃娃角色產生器_v0.4_2026-11-15.html（原始檔 src/app_svg_v0.4.html）
+     v1.11（2026-12-17）：日式漫畫 12 種、日式可愛 3 種、韓系貼圖 1 種表情的「閉嘴」「眨眼」圖層原本沒有嘴巴 → 說話 GIF 停頓時主播沒嘴巴；
+           用 tools/fix_closed_mouth.py 補上閉著的嘴（可愛風、貼圖風借同包的嘴巴，漫畫風照張嘴的顏色畫嘴線）
      v0.4：手繪線條風　v0.3：全身／表情／動作／17 類（SVG）　v0.2：可切換畫風　v0.1：第 1 階段原型 -->
 <title>紙娃娃角色產生器</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -249,7 +251,7 @@ async function loadPack(id){
   if(PACKS[id])return;
   let p,src;
   if(EMBED&&EMBED[id]){p=EMBED[id].pack;src=n=>EMBED[id].img[n];}
-  else{p=await (await fetch(`packs/${id}/parts.json`,{cache:'no-cache'})).json();src=n=>`packs/${id}/${n}.webp`;}
+  else{p=await (await fetch(`packs/${id}/parts.json`,{cache:'no-cache'})).json();src=n=>`packs/${id}/${n}.webp?v=@@VERSION@@`;}   /* v1.11：圖換過要加版本號，舊圖才不會卡在瀏覽器快取 */
   const names=['base'];
   Object.entries(p.cats).forEach(([c,C])=>C.opts.forEach(o=>{if(c==='face')['closed','open','blink'].forEach(s=>names.push(`face_${o.id}_${s}`));else if(c==='pet')['closed','open','blink'].forEach(s=>names.push(`${o.id}_${s}`));else{names.push(o.id);if(o.erase)names.push(o.id+'_erase');}}));
   const im={},L=$('loading'),t0=Date.now();let got=0;

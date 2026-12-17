@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- 紙娃娃角色產生器 v1.10.1 2026-11-27 · Cona 老師的資訊教室
+<!-- 紙娃娃角色產生器 v1.11 2026-12-17 · Cona 老師的資訊教室
      這個檔案是 tools/build.py 由 src/app.html 產生的，要改請改 src/app.html 再執行：python tools/build.py
      v0.5：改用 AI 畫的圖（Codex 生圖、tools/make_raster_pack.py 拆圖層），畫風只留老師選的三種：日式可愛、日式漫畫、韓系貼圖；
            canvas 疊圖，膚色、髮色、衣服、褲子、鞋子用程式換色；舊的 SVG 版保留在 紙娃娃角色產生器_v0.4_2026-11-15.html（原始檔 src/app_svg_v0.4.html）
+     v1.11（2026-12-17）：日式漫畫 12 種、日式可愛 3 種、韓系貼圖 1 種表情的「閉嘴」「眨眼」圖層原本沒有嘴巴 → 說話 GIF 停頓時主播沒嘴巴；
+           用 tools/fix_closed_mouth.py 補上閉著的嘴（可愛風、貼圖風借同包的嘴巴，漫畫風照張嘴的顏色畫嘴線）
      v0.4：手繪線條風　v0.3：全身／表情／動作／17 類（SVG）　v0.2：可切換畫風　v0.1：第 1 階段原型 -->
 <title>紙娃娃角色產生器</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -125,7 +127,7 @@ h1 small{font-family:var(--f-b);font-size:12px;color:var(--muted);margin-left:6p
 <div class="loading" id="loading">載入圖片中…</div>
 <div class="app">
   <header>
-    <h1>紙娃娃角色產生器<small>v1.10.1</small></h1>
+    <h1>紙娃娃角色產生器<small>v1.11</small></h1>
     <span class="lbl" id="sexLbl">角色</span>
     <span class="seg" role="group" aria-labelledby="sexLbl" id="sexSeg"><button type="button" data-sex="m">男生</button><button type="button" data-sex="f">女生</button><button type="button" data-sex="">全部</button><button type="button" id="heroPet" hidden>動物</button></span>
     <span class="lbl" id="styleLbl">畫風</span>
@@ -194,7 +196,7 @@ h1 small{font-family:var(--f-b);font-size:12px;color:var(--muted);margin-left:6p
         <p class="hint">主播包：閉嘴、張嘴、眨眼三張圖＋會說話的 GIF＋角色代碼。</p>
         <div id="results" aria-live="polite"></div>
       </section>
-      <div class="foot">Cona 老師的資訊教室 · v1.10.1 · 2026-11-27 · 圖：Codex 生成</div>
+      <div class="foot">Cona 老師的資訊教室 · v1.11 · 2026-12-17 · 圖：Codex 生成</div>
     </div>
   </div>
 </div>
@@ -203,7 +205,7 @@ h1 small{font-family:var(--f-b);font-size:12px;color:var(--muted);margin-left:6p
 <script>
 (function(){
 'use strict';
-const VERSION='1.10.1', DATE='2026-11-27';
+const VERSION='1.11', DATE='2026-12-17';
 const EMBED=/*@@EMBED@@*/null;   /* 離線版：{畫風:{pack, img:{名稱:dataURL}}} */
 const $=id=>document.getElementById(id);
 const CAT_ORDER=['face','hair','top','bottom','shoes','hat','glasses','hand','pet'];
@@ -249,7 +251,7 @@ async function loadPack(id){
   if(PACKS[id])return;
   let p,src;
   if(EMBED&&EMBED[id]){p=EMBED[id].pack;src=n=>EMBED[id].img[n];}
-  else{p=await (await fetch(`packs/${id}/parts.json`,{cache:'no-cache'})).json();src=n=>`packs/${id}/${n}.webp`;}
+  else{p=await (await fetch(`packs/${id}/parts.json`,{cache:'no-cache'})).json();src=n=>`packs/${id}/${n}.webp?v=1.11`;}   /* v1.11：圖換過要加版本號，舊圖才不會卡在瀏覽器快取 */
   const names=['base'];
   Object.entries(p.cats).forEach(([c,C])=>C.opts.forEach(o=>{if(c==='face')['closed','open','blink'].forEach(s=>names.push(`face_${o.id}_${s}`));else if(c==='pet')['closed','open','blink'].forEach(s=>names.push(`${o.id}_${s}`));else{names.push(o.id);if(o.erase)names.push(o.id+'_erase');}}));
   const im={},L=$('loading'),t0=Date.now();let got=0;
