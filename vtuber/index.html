@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
-<!-- 我是虛擬主播 v1.8 2026-12-17 · Cona 老師的資訊教室（五年級 Canva）
+<!-- 我是虛擬主播 v1.9 2026-12-17 · Cona 老師的資訊教室（五年級 Canva）
      流程：台詞稿（Google 文件副本）→ Google AI 模式寫台詞 → 改成自己的話 → 做主播外型（A 紙娃娃／B Canva 夢想實驗室）
            → 讓主播說話（A 說話 GIF／B 圖片轉影片）→ 配音 → 合成 → 檢查繳交
+     v1.9：第 6 步 B 直接寫上說話、不說話的描述詞（和主播描述詞產生器 v1.10 一樣），按「複製」就好，不用再開描述詞產生器
      v1.8：「幫主播配音」獨立成第 8 步，第 7 步只做片頭音樂；原本 8～9 步改成 9～10 步（共 10 步，舊的完成紀錄自動往後移）
      v1.7：第 7 步改成「片頭音樂＋配音」：照老師的教學影片，片頭頁以影片格式編輯 → 新增音訊 → 音樂與音效 → 搜尋 news → 調整，附 6 張截圖（img/step7_intro_*.webp）
      v1.6：第 7 步先改前面的新聞影片片頭（⋯ → 以影片格式編輯（1 頁），改成自己的節目名稱），再把主播那一頁變成影片
@@ -134,6 +135,9 @@ ol.do li{margin:.25em 0}
 .helpers{display:grid;gap:8px}
 .helper{display:flex;gap:10px;align-items:center;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:8px 12px}
 .helper span{flex:1;font-size:16px}
+.vp{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--sun-soft);border-radius:12px;padding:10px 12px;margin:6px 0 4px}
+.vp .ptxt{flex:1;min-width:14em;font-size:16px;line-height:1.7}
+.vp .ptxt b{display:block;font-size:15px;color:var(--navy)}
 
 /* timer */
 .timer{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:var(--navy-soft);border-radius:14px;padding:12px 14px;margin:10px 0}
@@ -324,12 +328,13 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
       <div class="rpanel" data-for="b" hidden>
         <p><span class="rtag">B Canva 夢想實驗室的 AI 生圖</span>用 Canva 把模板裡的主播圖片變成 5 秒的影片。<b>說話、不說話各做一段</b>：講話的地方用說話影片，句子中間停頓的地方用不說話影片。</p>
         <ol class="do">
-          <li>在主播描述詞產生器按 <span class="ui">② 讓主播說話</span>，按上方的大按鈕 <span class="ui">🗣️ 說話的影片</span>，再按 <span class="ui">複製描述詞</span>（不用勾選）。</li>
-          <li>回到 Canva，點一下主播圖片，上方按 <span class="ui">動畫</span>。</li>
+          <li>在 Canva 點一下主播圖片，上方按 <span class="ui">動畫</span>。</li>
           <li>左邊切到 <span class="ui">照片</span>，點 <span class="ui">圖片轉影片</span>。</li>
-          <li>選 <span class="ui">自訂</span>，把描述詞貼進「描述你理想中的動態效果」，按 <span class="ui">生成 5 秒影片</span>。</li>
+          <li>選 <span class="ui">自訂</span>。按下面的 <span class="ui">複製</span>，把說話的描述詞貼進「描述你理想中的動態效果」，按 <span class="ui">生成 5 秒影片</span>。
+            <div class="vp"><div class="ptxt" id="pTalk"><b>🗣️ 說話的描述詞</b><span>主播看著鏡頭，像新聞主播一樣平穩地播報，嘴巴自然地一張一合，像正在講話。嘴巴開合的速度和一般人說話一樣，不要太快也不要太慢，身體不要動。</span></div><button class="btn" type="button" data-copy="pTalk">複製</button></div></li>
           <li>等它「努力轉換影像中⋯」，出現「產生完成」後按 <span class="ui">播放</span> 看看。嘴巴有動就按 <span class="ui">完成</span>；沒動就按 <span class="ui">重新產生</span>。</li>
-          <li>再做一段「不說話」：先把主播圖片複製一張（<span class="key">Ctrl</span>＋<span class="key">D</span>），描述詞產生器改按 <span class="ui">🤫 不說話的影片</span>，複製描述詞，照上面 2～5 再做一次。</li>
+          <li>再做一段「不說話」：先把主播圖片複製一張（<span class="key">Ctrl</span>＋<span class="key">D</span>），複製下面不說話的描述詞，照上面 1～4 再做一次。
+            <div class="vp"><div class="ptxt" id="pIdle"><b>🤫 不說話的描述詞</b><span>主播看著鏡頭，嘴巴一直閉著，沒有在說話，眼睛微微動，身體不要動。</span></div><button class="btn" type="button" data-copy="pIdle">複製</button></div></li>
           <li>想換背景：點影片，上方按 <span class="ui">背景移除工具</span>，再把它放到新聞台背景前面。</li>
         </ol>
         <div class="tip">做好的影片沒有聲音，大約 5 秒。講比較久的話，第 9 步會把它複製幾份接起來。每按一次生成都會用掉 AI 次數，不要一直按。</div>
@@ -419,7 +424,7 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
       <li>圖片轉影片沒有聲音；Canva 說明臉部的動作不一定穩定，嘴巴沒動就重新產生一次。</li>
     </ol>
   </details>
-  <footer><a href="../">← 回 Canva 課程首頁</a>　·　Cona 老師的資訊教室 · 我是虛擬主播 v1.8 · 2026-12-17</footer>
+  <footer><a href="../">← 回 Canva 課程首頁</a>　·　Cona 老師的資訊教室 · 我是虛擬主播 v1.9 · 2026-12-17</footer>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -569,6 +574,8 @@ function renderChecks(){chipRow($('checks'),CHECKS.map(c=>({label:c})),it=>st.ch
   const j=st.checks.indexOf(it.label);if(j>=0)st.checks.splice(j,1);else st.checks.push(it.label);renderChecks();save();});
   [...$('checks').children].forEach(b=>{if(b.getAttribute('aria-pressed')==='true'&&!b.textContent.startsWith('✓'))b.textContent='✓ '+b.textContent;});}
 
+/* v1.9：第 6 步 B 的固定描述詞 */
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copyText($(b.dataset.copy).querySelector('span').textContent,'複製好了！到 Canva 貼上')));
 renderGen();renderTimer();renderChecks();paint();
 window.__vt={get st(){return st;},prompt};
 })();
