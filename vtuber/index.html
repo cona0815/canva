@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
-<!-- 我是虛擬主播 v1.13.1 2026-12-17 · Cona 老師的資訊教室（五年級 Canva）
+<!-- 我是虛擬主播 v1.14 2026-12-17 · Cona 老師的資訊教室（五年級 Canva）
      流程：台詞稿（Google 文件副本）→ Google AI 模式寫台詞 → 改成自己的話 → 做主播外型（A 紙娃娃／B Canva 夢想實驗室）
            → 讓主播說話（A 說話 GIF／B 圖片轉影片）→ 配音 → 合成 → 檢查繳交
+     v1.14：加「打開上次的台詞稿」（紫色特別提醒）：開頭和第 1 步都有按鈕；照老師的教學影片做 3 張截圖（Google 應用程式 → Google 文件 → 最近的文件），
+           提醒做過的不要再建立副本
      v1.13.1：左邊直式目錄改成 1000px 以上就出現（學生都用電腦）；視窗只開半個螢幕（和 Canva 並排）時才用上方橫排
      v1.13：大螢幕不再兩邊留白：寬度放到 1360px；1200px 以上把進度條和 10 個步驟改成左邊固定的直式目錄，內容在右邊
      v1.12：照老師的圖片轉影片教學影片：步驟改成實際畫面的字（動畫 → 照片 → 圖片轉影片 → 描述動作 → 生成 5 秒影片），加 4 張截圖（img/step6_i2v_*.webp）；
@@ -77,6 +79,14 @@ p{margin:.3em 0}
 .flow i{font-style:normal;opacity:.75}
 .catchup{position:relative;z-index:1;width:max-content;max-width:100%;display:inline-flex;align-items:center;gap:8px;background:var(--sun);color:#3b2c00;border-radius:999px;padding:4px 16px;font-weight:700;font-size:16px;text-decoration:none}
 .catchup:hover{filter:brightness(1.05)}
+.herobtns{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1}
+.catchup.reopen-pill{background:#8b5cf6;color:#fff}
+.btn.reopen{background:#7c3aed;border-color:#7c3aed;color:#fff}
+.reopen-box{border:3px solid #8b5cf6;background:rgba(139,92,246,.10);border-radius:16px;padding:12px 16px;margin:12px 0;scroll-margin-top:20px}
+.reopen-box h4{margin:0 0 4px;font-size:21px;color:#6d28d9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .reopen-box h4{color:#c4b5fd}}
+:root[data-theme="dark"] .reopen-box h4{color:#c4b5fd}
+.reopen-box .warn{margin:8px 0}
 
 /* progress + nav */
 .progress{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;display:grid;gap:8px}
@@ -200,7 +210,7 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
     <h1>我是虛擬主播</h1>
     <p>寫好自己的報導台詞，做出一個卡通主播，讓他開口說話，做成一支主播影片。</p>
     <div class="flow" aria-label="流程"><span>寫台詞</span><i>→</i><span>做主播</span><i>→</i><span>讓他說話</span><i>→</i><span>配音</span><i>→</i><span>合成影片</span></div>
-    <a class="catchup" href="catchup.html">📋 補課的同學看這裡：補課導覽表</a>
+    <div class="herobtns"><a class="catchup" href="catchup.html">📋 補課的同學看這裡：補課導覽表</a><a class="catchup reopen-pill" href="#reopen">📂 第二次上課：打開上次的台詞稿</a></div>
   </header>
 
   <div class="progress">
@@ -218,8 +228,20 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
         <li>檔名改成「<b>座號 姓名 主播台詞稿</b>」，例如「05 王小明 主播台詞稿」，再按藍色的 <span class="ui">建立副本</span>。</li>
         <li>打開後只有一個標題「我的主播台詞稿」，等一下 AI 寫好的台詞就貼在標題下面。</li>
       </ol>
-      <div class="btnrow"><a class="btn sun" id="copyDoc" href="https://docs.google.com/document/d/1xVYRzr5T2W3XEtZojBGU1stI1WTPaP5z3FdO9R2vsM0/copy" target="_blank" rel="noopener">開啟台詞稿範本（建立副本）</a></div>
+      <div class="btnrow"><a class="btn sun" id="copyDoc" href="https://docs.google.com/document/d/1xVYRzr5T2W3XEtZojBGU1stI1WTPaP5z3FdO9R2vsM0/copy" target="_blank" rel="noopener">開啟台詞稿範本（建立副本）</a><a class="btn reopen" href="#reopen">📂 上次做過了？打開我的台詞稿</a></div>
       <div class="tip">這個分頁先不要關，等一下 AI 寫好的台詞要貼進去。</div>
+      <div class="reopen-box" id="reopen">
+        <h4>📂 第二次上課：打開上次的台詞稿</h4>
+        <div class="warn"><b>做過的不要再按黃色按鈕！</b>再按一次會多出一份新的空白台詞稿，上次寫的會找不到。</div>
+        <p>最快的方法：按這個紫色按鈕，會直接打開 Google 文件，點「最近的文件」裡你的台詞稿（要用學校帳號登入）。</p>
+        <div class="btnrow"><a class="btn reopen" href="https://docs.google.com/document/" target="_blank" rel="noopener">📂 打開 Google 文件</a></div>
+        <p>自己找也可以，照下面三步：</p>
+        <ol class="shots">
+          <li><a href="img/step1_reopen_1.webp" target="_blank" rel="noopener"><img src="img/step1_reopen_1.webp" alt="Google 首頁右上角的九個點：Google 應用程式" loading="lazy" width="1600" height="742"></a><p>開一個新分頁到 Google 首頁，按右上角的 <b>九個點</b>（Google 應用程式）。</p></li>
+          <li><a href="img/step1_reopen_2.webp" target="_blank" rel="noopener"><img src="img/step1_reopen_2.webp" alt="應用程式選單裡的 Google 文件" loading="lazy" width="1600" height="742"></a><p>點 <span class="ui">Google 文件</span>。</p></li>
+          <li><a href="img/step1_reopen_3.webp" target="_blank" rel="noopener"><img src="img/step1_reopen_3.webp" alt="最近的文件裡找到自己的台詞稿，或用上面的搜尋" loading="lazy" width="1600" height="742"></a><p>在 <b>最近的文件</b> 找「座號 姓名 主播台詞稿」點開；找不到就在上面的 <span class="ui">搜尋</span> 打「主播台詞稿」。</p></li>
+        </ol>
+      </div>
       <button class="donebtn" type="button">✓ 這一步完成了</button>
     </li>
 
@@ -478,7 +500,7 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
       <li>圖片轉影片沒有聲音；Canva 說明臉部的動作不一定穩定，嘴巴沒動就重新產生一次。</li>
     </ol>
   </details>
-  <footer><a href="../">← 回 Canva 課程首頁</a>　·　Cona 老師的資訊教室 · 我是虛擬主播 v1.13.1 · 2026-12-17</footer>
+  <footer><a href="../">← 回 Canva 課程首頁</a>　·　Cona 老師的資訊教室 · 我是虛擬主播 v1.14 · 2026-12-17</footer>
 </div>
 <div class="toast" id="toast"></div>
 

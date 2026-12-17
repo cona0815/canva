@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
-<!-- 我是虛擬主播 補課導覽表 v1.7 2026-12-17 · Cona 老師的資訊教室（五年級 Canva）
+<!-- 我是虛擬主播 補課導覽表 v1.8 2026-12-17 · Cona 老師的資訊教室（五年級 Canva）
      給進度不一、要補課的學生：先勾「我已經有的東西」找到從第幾步開始，再看 9 步的一覽表（要做什麼／打開哪裡／做完的樣子）。
      每一步連到「我是虛擬主播」教學頁的同一步。可直接列印成 A4 一張。
+     v1.8：第 1 項加「打開我上次的台詞稿」（Google 文件）和做法說明，同步教學網站 v1.14
      v1.7：B 路線只做說話影片（不做不說話影片）
      v1.6：第 6 步 B 改成「教學網站第 6 步直接複製描述詞」
      v1.5：同步教學網站 v1.8：配音獨立成第 8 步，共 10 步（舊的勾選自動往後移）
@@ -56,6 +57,7 @@ a{color:var(--navy)}
 .links{display:flex;flex-wrap:wrap;gap:6px}
 .links a{display:inline-flex;align-items:center;gap:4px;border:2px solid var(--navy);border-radius:999px;padding:1px 12px;font-size:15px;font-weight:700;text-decoration:none;background:var(--paper)}
 .links a.sun{background:var(--sun);border-color:var(--sun);color:#3b2c00}
+.links a.violet{background:#7c3aed;border-color:#7c3aed;color:#fff}
 .more details{background:var(--navy-soft);border-radius:10px;padding:4px 12px;font-size:15px}
 .more summary{cursor:pointer;font-weight:700;color:var(--navy)}
 .more ol{margin:4px 0;padding-left:1.3em}
@@ -150,7 +152,7 @@ footer{margin-top:18px;text-align:center;color:var(--muted);font-size:13px}
     <a class="btn" href="./">打開「我是虛擬主播」教學網站</a>
     <button class="btn ghost" type="button" onclick="print()">列印這張表</button>
   </div>
-  <footer><a href="../">← 回 Canva 課程首頁</a>　·　Cona 老師的資訊教室 · 我是虛擬主播 補課導覽表 v1.7 · 2026-12-17</footer>
+  <footer><a href="../">← 回 Canva 課程首頁</a>　·　Cona 老師的資訊教室 · 我是虛擬主播 補課導覽表 v1.8 · 2026-12-17</footer>
 </div>
 
 <script>
@@ -171,6 +173,8 @@ const S=[
 const L={doll:'../avatar-maker/',prompt:'../anchor-prompt/',tpl:'https://canva.link/yzzpejvltjacibz'};
 const lk=(h,t,c)=>`<a${c?` class="${c}"`:''} href="${h}" target="_blank" rel="noopener">${t}</a>`;
 const MORE={
+ 1:`<div class="links">${lk('https://docs.google.com/document/','📂 打開 Google 文件，找我上次的台詞稿','violet')}</div>
+   <p class="note">做過的<b>不要再建立副本</b>。在「最近的文件」找「座號 姓名 主播台詞稿」；找不到就搜尋「主播台詞稿」。看圖說明：${lk('./#reopen','教學網站第 1 步')}</p>`,
  4:`<div class="links">${lk(L.doll,'<span class="ab">A</span>紙娃娃角色產生器')}${lk(L.prompt,'<span class="ab">B</span>AI 生圖描述詞產生器')}</div>
    <details><summary>B 夢想實驗室怎麼用？</summary><ol>
    <li>在描述詞產生器按 <span class="ui">① 生成主播圖片</span>，勾好後按 <span class="ui">複製描述詞</span>。</li>
