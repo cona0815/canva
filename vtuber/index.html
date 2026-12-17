@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
-<!-- 我是虛擬主播 v1.6 2026-12-17 · Cona 老師的資訊教室（五年級 Canva）
+<!-- 我是虛擬主播 v1.7 2026-12-17 · Cona 老師的資訊教室（五年級 Canva）
      流程：台詞稿（Google 文件副本）→ Google AI 模式寫台詞 → 改成自己的話 → 做主播外型（A 紙娃娃／B Canva 夢想實驗室）
            → 讓主播說話（A 說話 GIF／B 圖片轉影片）→ 配音 → 合成 → 檢查繳交
+     v1.7：第 7 步改成「片頭音樂＋配音」：照老師的教學影片，片頭頁以影片格式編輯 → 新增音訊 → 音樂與音效 → 搜尋 news → 調整，附 6 張截圖（img/step7_intro_*.webp）
      v1.6：第 7 步先改前面的新聞影片片頭（⋯ → 以影片格式編輯（1 頁），改成自己的節目名稱），再把主播那一頁變成影片
      v1.5.5：和補課導覽表 v1.2 同步：B 路線改叫「Canva 夢想實驗室的 AI 生圖」；只改一個地方用描述詞產生器 ③；第 6 步 A 提醒 GIF 停頓沒嘴巴要重新下載（紙娃娃 v1.11 已修好）
      v1.5.4：開頭加上「補課的同學看這裡」按鈕，連到補課導覽表（catchup.html）
@@ -103,6 +104,15 @@ ol.do li{margin:.25em 0}
 .btn.ghost{background:var(--paper);color:var(--navy)}
 .btn.sun{background:var(--sun);border-color:var(--sun);color:#3b2c00}
 .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.part{font-size:19px;margin:14px 0 4px;color:var(--navy)}
+.part b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--live);color:#fff;font-family:var(--f-num);font-size:17px;margin-right:6px;vertical-align:1px}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0;padding:0;list-style:none;counter-reset:shot}
+.shots li{margin:0;background:var(--bg);border:2px solid var(--line);border-radius:12px;overflow:hidden;counter-increment:shot}
+.shots a{display:block;line-height:0}
+.shots img{width:100%;height:auto;display:block}
+.shots p{margin:0;padding:6px 10px 8px;font-size:15px;line-height:1.55}
+.shots p::before{content:counter(shot);display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--live);color:#fff;font-family:var(--f-num);font-weight:800;font-size:13px;margin-right:6px;vertical-align:1px}
+@media (max-width:640px){.shots{grid-template-columns:1fr}}
 
 /* generator */
 .gen{border:2px dashed var(--navy);border-radius:16px;padding:14px;margin:12px 0;display:grid;gap:12px;background:var(--bg)}
@@ -327,14 +337,21 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
     </li>
 
     <!-- 7 -->
-    <li class="step" id="step7" data-t="配音">
-      <div class="shead"><span class="num">7</span><h3>幫主播配音</h3><span class="seal">ON AIR</span></div>
-      <div class="tip"><b>先打開時間軸：</b>模板是簡報，要剪聲音得先把頁面變成影片。
-        <ol class="do" style="margin:.3em 0 .2em">
-          <li><b>先改前面的新聞影片片頭</b>：在下面的頁面縮圖找到片頭那一頁，按縮圖右上角的 <span class="ui">⋯</span> → <span class="ui">以影片格式編輯（1 頁）</span>，再把片頭上的字改成你的節目名稱。</li>
-          <li><b>放主播的那一頁也一樣</b>：<span class="ui">⋯</span> → <span class="ui">以影片格式編輯（1 頁）</span>。</li>
-        </ol>
-        只有按過的頁會變成影片，下面出現時間軸；其他頁還是簡報，標題一樣可以改。</div>
+    <li class="step" id="step7" data-t="片頭＋配音">
+      <div class="shead"><span class="num">7</span><h3>片頭音樂和配音</h3><span class="seal">ON AIR</span></div>
+      <div class="tip">模板是簡報，要加音樂、剪聲音，得先把那一頁變成影片：頁面縮圖右上角 <span class="ui">⋯</span> → <span class="ui">以影片格式編輯（1 頁）</span>。只有按過的頁會變成影片，其他頁還是簡報。</div>
+      <h4 class="part"><b>A</b>先做新聞影片片頭：加上片頭音樂</h4>
+      <ol class="shots">
+        <li><a href="img/step7_intro_1.webp" target="_blank" rel="noopener"><img src="img/step7_intro_1.webp" alt="片頭頁的縮圖按 ⋯，選以影片格式編輯（1 頁）" loading="lazy" width="1600" height="742"></a><p>在下面的頁面縮圖找到<b>片頭</b>（第 1 頁），按縮圖右上角的 <span class="ui">⋯</span> → <span class="ui">以影片格式編輯（1 頁）</span>。</p></li>
+        <li><a href="img/step7_intro_2.webp" target="_blank" rel="noopener"><img src="img/step7_intro_2.webp" alt="出現此頁面現在能以影片格式編輯，時間軸最下面有新增音訊" loading="lazy" width="1600" height="742"></a><p>上面出現「此頁面現在能以影片格式編輯」，下面多了時間軸。按時間軸最下面的 <span class="ui">新增音訊</span>。</p></li>
+        <li><a href="img/step7_intro_3.webp" target="_blank" rel="noopener"><img src="img/step7_intro_3.webp" alt="新增音訊選單選音樂與音效" loading="lazy" width="1600" height="742"></a><p>選 <span class="ui">音樂與音效</span>。</p></li>
+        <li><a href="img/step7_intro_4.webp" target="_blank" rel="noopener"><img src="img/step7_intro_4.webp" alt="搜尋 news，點一首音樂" loading="lazy" width="1600" height="742"></a><p>搜尋框打 <b>news</b>，先按圓圈裡的播放鍵試聽，喜歡就點那首音樂加進來。</p></li>
+        <li><a href="img/step7_intro_5.webp" target="_blank" rel="noopener"><img src="img/step7_intro_5.webp" alt="音樂出現在時間軸最下面，和片頭一樣長" loading="lazy" width="1600" height="742"></a><p>音樂出現在時間軸最下面，和片頭一樣長。按播放聽聽看。</p></li>
+        <li><a href="img/step7_intro_6.webp" target="_blank" rel="noopener"><img src="img/step7_intro_6.webp" alt="點音樂：上方滑動可以選歌曲的哪一段，按右鍵可以淡化、調音量" loading="lazy" width="1600" height="742"></a><p>想調整：點音樂，上方按 <span class="ui">滑動</span> 選用歌曲的哪一段；按右鍵可以 <span class="ui">淡化</span>、調 <span class="ui">音量</span>。</p></li>
+      </ol>
+      <p>最後把片頭上的「某某台」改成你的節目名稱。</p>
+      <h4 class="part"><b>B</b>幫主播配音</h4>
+      <p>放主播的那一頁也一樣：<span class="ui">⋯</span> → <span class="ui">以影片格式編輯（1 頁）</span>，再開始配音。</p>
       <ol class="do">
         <li>停在剛剛變成影片的那一頁，左邊點 <span class="ui">應用程式</span>，找 <span class="ui">文字轉語音</span>。</li>
         <li>從台詞稿<b>一次複製一行</b>貼上去，加到設計裡；再做下一行。一行一段聲音，之後比較好對嘴，也好剪掉停頓。</li>
@@ -397,7 +414,7 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
       <li>圖片轉影片沒有聲音；Canva 說明臉部的動作不一定穩定，嘴巴沒動就重新產生一次。</li>
     </ol>
   </details>
-  <footer><a href="../">← 回 Canva 課程首頁</a>　·　Cona 老師的資訊教室 · 我是虛擬主播 v1.6 · 2026-12-17</footer>
+  <footer><a href="../">← 回 Canva 課程首頁</a>　·　Cona 老師的資訊教室 · 我是虛擬主播 v1.7 · 2026-12-17</footer>
 </div>
 <div class="toast" id="toast"></div>
 
