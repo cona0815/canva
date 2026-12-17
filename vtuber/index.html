@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
-<!-- 我是虛擬主播 v1.7 2026-12-17 · Cona 老師的資訊教室（五年級 Canva）
+<!-- 我是虛擬主播 v1.8 2026-12-17 · Cona 老師的資訊教室（五年級 Canva）
      流程：台詞稿（Google 文件副本）→ Google AI 模式寫台詞 → 改成自己的話 → 做主播外型（A 紙娃娃／B Canva 夢想實驗室）
            → 讓主播說話（A 說話 GIF／B 圖片轉影片）→ 配音 → 合成 → 檢查繳交
+     v1.8：「幫主播配音」獨立成第 8 步，第 7 步只做片頭音樂；原本 8～9 步改成 9～10 步（共 10 步，舊的完成紀錄自動往後移）
      v1.7：第 7 步改成「片頭音樂＋配音」：照老師的教學影片，片頭頁以影片格式編輯 → 新增音訊 → 音樂與音效 → 搜尋 news → 調整，附 6 張截圖（img/step7_intro_*.webp）
      v1.6：第 7 步先改前面的新聞影片片頭（⋯ → 以影片格式編輯（1 頁），改成自己的節目名稱），再把主播那一頁變成影片
      v1.5.5：和補課導覽表 v1.2 同步：B 路線改叫「Canva 夢想實驗室的 AI 生圖」；只改一個地方用描述詞產生器 ③；第 6 步 A 提醒 GIF 停頓沒嘴巴要重新下載（紙娃娃 v1.11 已修好）
@@ -174,7 +175,7 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
   </header>
 
   <div class="progress">
-    <div class="prow"><div class="bar" aria-hidden="true"><i id="barFill"></i></div><span class="count" id="count">0 / 9</span></div>
+    <div class="prow"><div class="bar" aria-hidden="true"><i id="barFill"></i></div><span class="count" id="count">0 / 10</span></div>
     <nav class="stepnav" id="stepnav" aria-label="步驟快速連結"></nav>
   </div>
 
@@ -293,7 +294,7 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
     <!-- 5 -->
     <li class="step" id="step5" data-t="套用模板">
       <div class="shead"><span class="num">5</span><h3>打開老師的模板</h3><span class="seal">ON AIR</span></div>
-      <p>主播影片要做在老師準備好的 Canva 模板裡，第 6～8 步都在這一份裡面做。</p>
+      <p>主播影片要做在老師準備好的 Canva 模板裡，第 6～9 步都在這一份裡面做。</p>
       <ol class="do">
         <li>按下面的按鈕，打開老師的模板。</li>
         <li>按畫面上的 <span class="ui">使用範本</span>，Canva 會幫你建立一份自己的。</li>
@@ -316,7 +317,7 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
       <div class="shead"><span class="num">6</span><h3>讓主播開口說話</h3><span class="seal">ON AIR</span></div>
       <div class="rpanel" data-for="a">
         <p><span class="rtag">A 紙娃娃</span>說話 GIF 已經做好了，嘴巴會一開一合。</p>
-        <p>主播包已經在第 5 步上傳到你的模板了。說話 GIF 要等第 7 步配好音，在第 8 步對著聲音放。</p>
+        <p>主播包已經在第 5 步上傳到你的模板了。說話 GIF 要等第 8 步配好音，在第 9 步對著聲音放。</p>
         <div class="tip">GIF 停頓的時候主播沒有嘴巴？那是舊版的圖。打開紙娃娃角色產生器（角色還在），重新按 <span class="ui">只要說話 GIF</span> 或 <span class="ui">下載主播包（zip）</span>，換成新的 GIF。</div>
         <div class="btnrow"><a class="btn ghost" href="../avatar-maker/guide.html" target="_blank" rel="noopener">看詳細圖解：主播包放進 Canva</a></div>
       </div>
@@ -331,16 +332,15 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
           <li>再做一段「不說話」：先把主播圖片複製一張（<span class="key">Ctrl</span>＋<span class="key">D</span>），描述詞產生器改按 <span class="ui">🤫 不說話的影片</span>，複製描述詞，照上面 2～5 再做一次。</li>
           <li>想換背景：點影片，上方按 <span class="ui">背景移除工具</span>，再把它放到新聞台背景前面。</li>
         </ol>
-        <div class="tip">做好的影片沒有聲音，大約 5 秒。講比較久的話，第 8 步會把它複製幾份接起來。每按一次生成都會用掉 AI 次數，不要一直按。</div>
+        <div class="tip">做好的影片沒有聲音，大約 5 秒。講比較久的話，第 9 步會把它複製幾份接起來。每按一次生成都會用掉 AI 次數，不要一直按。</div>
       </div>
       <button class="donebtn" type="button">✓ 這一步完成了</button>
     </li>
 
     <!-- 7 -->
-    <li class="step" id="step7" data-t="片頭＋配音">
-      <div class="shead"><span class="num">7</span><h3>片頭音樂和配音</h3><span class="seal">ON AIR</span></div>
+    <li class="step" id="step7" data-t="片頭音樂">
+      <div class="shead"><span class="num">7</span><h3>新聞影片片頭：加上片頭音樂</h3><span class="seal">ON AIR</span></div>
       <div class="tip">模板是簡報，要加音樂、剪聲音，得先把那一頁變成影片：頁面縮圖右上角 <span class="ui">⋯</span> → <span class="ui">以影片格式編輯（1 頁）</span>。只有按過的頁會變成影片，其他頁還是簡報。</div>
-      <h4 class="part"><b>A</b>先做新聞影片片頭：加上片頭音樂</h4>
       <ol class="shots">
         <li><a href="img/step7_intro_1.webp" target="_blank" rel="noopener"><img src="img/step7_intro_1.webp" alt="片頭頁的縮圖按 ⋯，選以影片格式編輯（1 頁）" loading="lazy" width="1600" height="742"></a><p>在下面的頁面縮圖找到<b>片頭</b>（第 1 頁），按縮圖右上角的 <span class="ui">⋯</span> → <span class="ui">以影片格式編輯（1 頁）</span>。</p></li>
         <li><a href="img/step7_intro_2.webp" target="_blank" rel="noopener"><img src="img/step7_intro_2.webp" alt="出現此頁面現在能以影片格式編輯，時間軸最下面有新增音訊" loading="lazy" width="1600" height="742"></a><p>上面出現「此頁面現在能以影片格式編輯」，下面多了時間軸。按時間軸最下面的 <span class="ui">新增音訊</span>。</p></li>
@@ -350,8 +350,13 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
         <li><a href="img/step7_intro_6.webp" target="_blank" rel="noopener"><img src="img/step7_intro_6.webp" alt="點音樂：上方滑動可以選歌曲的哪一段，按右鍵可以淡化、調音量" loading="lazy" width="1600" height="742"></a><p>想調整：點音樂，上方按 <span class="ui">滑動</span> 選用歌曲的哪一段；按右鍵可以 <span class="ui">淡化</span>、調 <span class="ui">音量</span>。</p></li>
       </ol>
       <p>最後把片頭上的「某某台」改成你的節目名稱。</p>
-      <h4 class="part"><b>B</b>幫主播配音</h4>
-      <p>放主播的那一頁也一樣：<span class="ui">⋯</span> → <span class="ui">以影片格式編輯（1 頁）</span>，再開始配音。</p>
+      <button class="donebtn" type="button">✓ 這一步完成了</button>
+    </li>
+
+    <!-- 8 -->
+    <li class="step" id="step8" data-t="配音">
+      <div class="shead"><span class="num">8</span><h3>幫主播配音</h3><span class="seal">ON AIR</span></div>
+      <p>放主播的那一頁也和片頭一樣：<span class="ui">⋯</span> → <span class="ui">以影片格式編輯（1 頁）</span>，再開始配音。</p>
       <ol class="do">
         <li>停在剛剛變成影片的那一頁，左邊點 <span class="ui">應用程式</span>，找 <span class="ui">文字轉語音</span>。</li>
         <li>從台詞稿<b>一次複製一行</b>貼上去，加到設計裡；再做下一行。一行一段聲音，之後比較好對嘴，也好剪掉停頓。</li>
@@ -362,10 +367,10 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
       <button class="donebtn" type="button">✓ 這一步完成了</button>
     </li>
 
-    <!-- 8 -->
-    <li class="step" id="step8" data-t="合成影片">
-      <div class="shead"><span class="num">8</span><h3>合成主播影片</h3><span class="seal">ON AIR</span></div>
-      <p>在第 7 步變成影片的主播那一頁做。下面看不到時間軸的話，回到第 7 步，先按 <span class="ui">⋯</span> → <span class="ui">以影片格式編輯（1 頁）</span>。</p>
+    <!-- 9 -->
+    <li class="step" id="step9" data-t="合成影片">
+      <div class="shead"><span class="num">9</span><h3>合成主播影片</h3><span class="seal">ON AIR</span></div>
+      <p>在第 8 步變成影片的主播那一頁做。下面看不到時間軸的話，回到第 8 步，先按 <span class="ui">⋯</span> → <span class="ui">以影片格式編輯（1 頁）</span>。</p>
       <div class="rpanel" data-for="a">
         <p><span class="rtag">A 紙娃娃</span></p>
         <ol class="do">
@@ -392,9 +397,9 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
       <button class="donebtn" type="button">✓ 這一步完成了</button>
     </li>
 
-    <!-- 9 -->
-    <li class="step" id="step9" data-t="檢查繳交">
-      <div class="shead"><span class="num">9</span><h3>播放檢查，繳交作品</h3><span class="seal">ON AIR</span></div>
+    <!-- 10 -->
+    <li class="step" id="step10" data-t="檢查繳交">
+      <div class="shead"><span class="num">10</span><h3>播放檢查，繳交作品</h3><span class="seal">ON AIR</span></div>
       <p>從頭播放一次，檢查：</p>
       <div class="chips" id="checks" role="group" aria-label="檢查項目"></div>
       <ol class="do" style="margin-top:10px">
@@ -414,7 +419,7 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
       <li>圖片轉影片沒有聲音；Canva 說明臉部的動作不一定穩定，嘴巴沒動就重新產生一次。</li>
     </ol>
   </details>
-  <footer><a href="../">← 回 Canva 課程首頁</a>　·　Cona 老師的資訊教室 · 我是虛擬主播 v1.7 · 2026-12-17</footer>
+  <footer><a href="../">← 回 Canva 課程首頁</a>　·　Cona 老師的資訊教室 · 我是虛擬主播 v1.8 · 2026-12-17</footer>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -429,13 +434,15 @@ const SHOW_OF=c=>/足球|籃球|棒球|運動/.test(c)?'體育新聞':/韓團|�
 const LENS=[['30 秒',30,130],['60 秒',60,250]];
 const TONES=[['專業穩重','專業又穩重'],['活潑熱情','活潑又熱情'],['溫柔親切','溫柔又親切'],['幽默有趣','幽默有趣']];
 const CHECKS=['嘴巴有跟著聲音動','沒講話時主播閉嘴','聲音聽得清楚','人名數字都正確','有節目名稱和主播名字','影片不超過規定時間'];
-const STEPS=9, KEY='dq-vtuber-v1';
+const STEPS=10, KEY='dq-vtuber-v1';
 const $=id=>document.getElementById(id);
 let st={done:[],route:'a',cat:'',topic:'',showType:'',showTouched:false,show:'',anchor:'',len:30,tone:'活潑熱情',checks:[]};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st=Object.assign(st,s);}catch(e){}
 if(st.len!==30&&st.len!==60)st.len=30;
 /* v1.5：新增第 5 步，舊紀錄裡完成的第 5～8 步往後移一格 */
 if(!st.v15){st.done=(st.done||[]).map(k=>k>=5?k+1:k);st.v15=1;}
+/* v1.8：配音獨立成第 8 步，舊紀錄裡完成的第 8～9 步往後移一格 */
+if(!st.v18){st.done=st.done.map(k=>k>=8?k+1:k);st.v18=1;}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800);}
 async function copyText(t,ok){

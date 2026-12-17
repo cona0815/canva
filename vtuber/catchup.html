@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
-<!-- 我是虛擬主播 補課導覽表 v1.4 2026-12-17 · Cona 老師的資訊教室（五年級 Canva）
+<!-- 我是虛擬主播 補課導覽表 v1.5 2026-12-17 · Cona 老師的資訊教室（五年級 Canva）
      給進度不一、要補課的學生：先勾「我已經有的東西」找到從第幾步開始，再看 9 步的一覽表（要做什麼／打開哪裡／做完的樣子）。
      每一步連到「我是虛擬主播」教學頁的同一步。可直接列印成 A4 一張。
+     v1.5：同步教學網站 v1.8：配音獨立成第 8 步，共 10 步（舊的勾選自動往後移）
      v1.4：第 7 步同步教學網站 v1.7：片頭音樂＋配音
      v1.3：第 7 步同步教學網站 v1.6：片頭和主播那一頁都要「以影片格式編輯」
      v1.2：第 6 項勾選文字改成「A 紙娃娃，或 B Canva 夢想實驗室的 AI 生圖」
@@ -125,7 +126,7 @@ footer{margin-top:18px;text-align:center;color:var(--muted);font-size:13px}
   </section>
 
   <section class="card" aria-labelledby="h-map">
-    <h2 id="h-map">② 九個步驟一覽表</h2>
+    <h2 id="h-map">② 十個步驟一覽表</h2>
     <p class="sub noprint">點步驟號碼，會打開教學網站的那一步，照著做。</p>
     <table>
       <thead><tr><th>步驟</th><th>要做什麼</th><th>打開哪裡</th><th>做完的樣子</th></tr></thead>
@@ -147,7 +148,7 @@ footer{margin-top:18px;text-align:center;color:var(--muted);font-size:13px}
     <a class="btn" href="./">打開「我是虛擬主播」教學網站</a>
     <button class="btn ghost" type="button" onclick="print()">列印這張表</button>
   </div>
-  <footer><a href="../">← 回 Canva 課程首頁</a>　·　Cona 老師的資訊教室 · 我是虛擬主播 補課導覽表 v1.4 · 2026-12-17</footer>
+  <footer><a href="../">← 回 Canva 課程首頁</a>　·　Cona 老師的資訊教室 · 我是虛擬主播 補課導覽表 v1.5 · 2026-12-17</footer>
 </div>
 
 <script>
@@ -160,9 +161,10 @@ const S=[
  [4,'做主播','做出自己的主播','<span class="ab">A</span><a href="../avatar-maker/" target="_blank" rel="noopener">紙娃娃角色產生器</a><br><span class="ab">B</span><a href="../anchor-prompt/" target="_blank" rel="noopener">主播描述詞產生器</a> ① → 夢想實驗室「工作室」','<span class="ab">A</span>主播包解壓縮好的資料夾<br><span class="ab">B</span>一張滿意的主播圖片','我的主播已經做好了（主播包或 AI 主播圖）','下載資料夾／夢想實驗室'],
  [5,'套用模板','打開老師的模板，改檔名，放進主播','<a href="https://canva.link/yzzpejvltjacibz" target="_blank" rel="noopener">老師的模板</a> → <span class="ui">使用範本</span>','Canva 有「座號 姓名 虛擬主播」，主播在畫面上','Canva 裡有我的「虛擬主播」，主播已經放進去','Canva 最近的設計'],
  [6,'讓他說話','讓主播嘴巴會動','<span class="ab">A</span>說話 GIF 已經有了，直接跳下一步<br><span class="ab">B</span>主播描述詞產生器 ② → <span class="ui">圖片轉影片</span>','<span class="ab">B</span>有「說話」和「不說話」兩段影片','<span class="ab">A</span>紙娃娃，或 <span class="ab">B</span>Canva 夢想實驗室的 AI 生圖，說話和不說話的影片都做好了','Canva 我的作品'],
- [7,'片頭＋配音','片頭加上音樂、改成節目名稱，再幫主播配音','片頭、主播那頁各按一次：頁面縮圖 <span class="ui">⋯</span> → <span class="ui">以影片格式編輯（1 頁）</span>；片頭 <span class="ui">新增音訊</span> → <span class="ui">音樂與音效</span>；主播頁 <span class="ui">文字轉語音</span>','片頭有音樂、是我的節目名稱；主播那一頁有每一句的聲音','片頭有音樂，主播那一頁也有聲音了','Canva 我的作品'],
- [8,'合成影片','讓嘴巴跟著聲音動，加上字卡','Canva 時間軸（<span class="ui">S</span> 分割）','播放時，有聲音才張嘴，停頓時閉嘴','播放時嘴巴會跟著聲音動','Canva 我的作品'],
- [9,'檢查繳交','從頭播一次，下載 MP4，交作品','<span class="ui">分享</span> → <span class="ui">下載</span> → <span class="ui">MP4 影片</span>','作品已經交給老師','作品已經交給老師','—']
+ [7,'片頭音樂','片頭加上新聞音樂，改成自己的節目名稱','片頭縮圖 <span class="ui">⋯</span> → <span class="ui">以影片格式編輯（1 頁）</span> → <span class="ui">新增音訊</span> → <span class="ui">音樂與音效</span>','片頭有音樂，是我的節目名稱','片頭已經有音樂，也改成我的節目名稱','Canva 我的作品'],
+ [8,'配音','把主播那頁變成影片，幫主播配音','主播那頁 <span class="ui">⋯</span> → <span class="ui">以影片格式編輯（1 頁）</span> → <span class="ui">文字轉語音</span>','主播那一頁有時間軸，也有每一句的聲音','主播那一頁已經有聲音了','Canva 我的作品'],
+ [9,'合成影片','讓嘴巴跟著聲音動，加上字卡','Canva 時間軸（<span class="ui">S</span> 分割）','播放時，有聲音才張嘴，停頓時閉嘴','播放時嘴巴會跟著聲音動','Canva 我的作品'],
+ [10,'檢查繳交','從頭播一次，下載 MP4，交作品','<span class="ui">分享</span> → <span class="ui">下載</span> → <span class="ui">MP4 影片</span>','作品已經交給老師','作品已經交給老師','—']
 ];
 const L={doll:'../avatar-maker/',prompt:'../anchor-prompt/',tpl:'https://canva.link/yzzpejvltjacibz'};
 const lk=(h,t,c)=>`<a${c?` class="${c}"`:''} href="${h}" target="_blank" rel="noopener">${t}</a>`;
@@ -179,8 +181,9 @@ const MORE={
  5:`<div class="links">${lk(L.tpl,'開啟老師的模板','sun')}</div>
    <p class="note">打開後按 <span class="ui">使用範本</span>，檔名改成「座號 姓名 虛擬主播」。已經套用過的不要再按，到 Canva「最近的設計」找自己的那一份。</p>`
 };
-const KEY='dq-vtuber-catchup-v1';
-let have=[];try{have=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(have))have=[];}catch(e){}
+const KEY='dq-vtuber-catchup-v2';
+let have=[];try{const v2=localStorage.getItem(KEY);if(v2)have=JSON.parse(v2);else{const v1=JSON.parse(localStorage.getItem('dq-vtuber-catchup-v1')||'[]');have=Array.isArray(v1)?v1.map(n=>n>=8?n+1:n):[];}  /* v1.5：配音獨立成第 8 步，舊勾選往後移 */
+  if(!Array.isArray(have))have=[];}catch(e){}
 const $=id=>document.getElementById(id);
 const rows=$('rows');
 S.forEach(s=>{const tr=document.createElement('tr');tr.id='r'+s[0];
