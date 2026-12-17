@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
-<!-- 我是虛擬主播 v1.11 2026-12-17 · Cona 老師的資訊教室（五年級 Canva）
+<!-- 我是虛擬主播 v1.12 2026-12-17 · Cona 老師的資訊教室（五年級 Canva）
      流程：台詞稿（Google 文件副本）→ Google AI 模式寫台詞 → 改成自己的話 → 做主播外型（A 紙娃娃／B Canva 夢想實驗室）
            → 讓主播說話（A 說話 GIF／B 圖片轉影片）→ 配音 → 合成 → 檢查繳交
+     v1.12：照老師的圖片轉影片教學影片：步驟改成實際畫面的字（動畫 → 照片 → 圖片轉影片 → 描述動作 → 生成 5 秒影片），加 4 張截圖（img/step6_i2v_*.webp）；
+           除錯加「只能選一張圖」「做完要等倒數才能再產生」
      v1.11：第 6 步 B 加「圖片轉影片 使用說明與除錯」（依 Canva 說明：去背圖、尺寸、皇冠素材、5 秒無聲、會取代原圖、教育版預設關閉、AI 額度）
      v1.10：B 路線不做「不說話」影片了：只做一段說話影片，停頓的地方放原本閉嘴的主播圖片（先複製一張留著）
      v1.9：第 6 步 B 直接寫上說話、不說話的描述詞（和主播描述詞產生器 v1.10 一樣），按「複製」就好，不用再開描述詞產生器
@@ -336,24 +338,31 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
         <p><span class="rtag">B Canva 夢想實驗室的 AI 生圖</span>用 Canva 把模板裡的主播圖片變成 5 秒的<b>說話影片</b>。講話的地方用說話影片，句子中間停頓的地方放原本閉嘴的主播圖片。</p>
         <ol class="do">
           <li>先把主播圖片複製一張留著（點圖片按 <span class="key">Ctrl</span>＋<span class="key">D</span>），停頓的時候要用。</li>
-          <li>在 Canva 點一下主播圖片，上方按 <span class="ui">動畫</span>。</li>
-          <li>左邊切到 <span class="ui">照片</span>，點 <span class="ui">圖片轉影片</span>。</li>
-          <li>選 <span class="ui">自訂</span>。按下面的 <span class="ui">複製</span>，把說話的描述詞貼進「描述你理想中的動態效果」，按 <span class="ui">生成 5 秒影片</span>。
+          <li>在 Canva <b>只點主播這一張圖</b>（不要連旁邊的動物、文字一起選），上方按 <span class="ui">動畫</span>。</li>
+          <li>左邊切到 <span class="ui">照片</span> 分頁，點 <span class="ui">圖片轉影片</span>。</li>
+          <li>按下面的 <span class="ui">複製</span>，把說話的描述詞貼進「描述動作」的框框，時間 5 秒，按 <span class="ui">生成 5 秒影片</span>。
             <div class="vp"><div class="ptxt" id="pTalk"><b>🗣️ 說話的描述詞</b><span>主播看著鏡頭，像新聞主播一樣平穩地播報，嘴巴自然地一張一合，像正在講話。嘴巴開合的速度和一般人說話一樣，不要太快也不要太慢，身體不要動。</span></div><button class="btn" type="button" data-copy="pTalk">複製</button></div></li>
           <li>等它「努力轉換影像中⋯」，出現「產生完成」後按 <span class="ui">播放</span> 看看。嘴巴有動就按 <span class="ui">完成</span>；沒動就按 <span class="ui">重新產生</span>。</li>
           <li>想換背景：點影片，上方按 <span class="ui">背景移除工具</span>，再把它放到新聞台背景前面。</li>
+        </ol>
+        <ol class="shots">
+          <li><a href="img/step6_i2v_1.webp" target="_blank" rel="noopener"><img src="img/step6_i2v_1.webp" alt="只選主播圖片，上方動畫，左邊照片分頁，點圖片轉影片" loading="lazy" width="1600" height="742"></a><p>只選主播一張圖 → 上方 <span class="ui">動畫</span> → 左邊 <span class="ui">照片</span> → <span class="ui">圖片轉影片</span>。</p></li>
+          <li><a href="img/step6_i2v_2.webp" target="_blank" rel="noopener"><img src="img/step6_i2v_2.webp" alt="將影像製作成影片：描述動作框和生成 5 秒影片按鈕" loading="lazy" width="1600" height="742"></a><p>出現「將影像製作成影片」：描述詞貼在 <b>描述動作</b> 的框框，按 <span class="ui">生成 5 秒影片</span>。</p></li>
+          <li><a href="img/step6_i2v_3.webp" target="_blank" rel="noopener"><img src="img/step6_i2v_3.webp" alt="上方顯示你可於幾分後再次產生，按鈕下方寫請在幾秒後再試一次" loading="lazy" width="1600" height="742"></a><p>做過一次要<b>等倒數</b>：上面寫「你可於 1:10 後再次產生」、按鈕下面寫「請在…後再試一次」，時間到才能再按。</p></li>
+          <li><a href="img/step6_i2v_4.webp" target="_blank" rel="noopener"><img src="img/step6_i2v_4.webp" alt="同時選到主播和貓咪，只剩建立動畫，沒有圖片轉影片" loading="lazy" width="1600" height="742"></a><p>❌ 同時選到兩個東西（主播＋貓咪），就<b>沒有</b>「圖片轉影片」，只剩「建立動畫」。點空白處，再只點主播。</p></li>
         </ol>
         <div class="tip">做好的影片沒有聲音，大約 5 秒。講比較久的話，第 9 步會把它複製幾份接起來。每按一次生成都會用掉 AI 次數，不要一直按。</div>
         <details class="trouble">
           <summary>🛠️ 圖片轉影片 使用說明與除錯（卡住了點這裡）</summary>
           <h5>找不到「圖片轉影片」</h5>
           <ul>
-            <li>先<b>點一下主播圖片</b>，要選到圖片本身，不是背景或文字。</li>
-            <li>上方 <span class="ui">動畫</span> → 左邊 <span class="ui">照片</span> → <span class="ui">圖片轉影片</span>；也可以從上方 <span class="ui">編輯</span> → <span class="ui">工具</span> 裡面找。</li>
+            <li><b>只能選一張圖</b>：同時選到主播和動物、文字，或選到整頁，就不會出現「圖片轉影片」（看上面第 4 張圖）。先點空白處，再只點主播。</li>
+            <li>上方 <span class="ui">動畫</span> → 左邊要切到 <span class="ui">照片</span> 分頁（不是「頁面」）→ <span class="ui">圖片轉影片</span>；也可以從上方 <span class="ui">編輯</span> → <span class="ui">工具</span> 裡面找。</li>
             <li>都找不到：學校的 Canva 教育版帳號預設沒有開這個功能，請舉手告訴老師。</li>
           </ul>
           <h5>按了不能用、一直失敗</h5>
           <ul>
+            <li><b>按鈕按不下去</b>：做過一次之後要等倒數，上面會寫「你可於 1:10 後再次產生」，按鈕下面寫「請在…後再試一次」。等時間到再按，先去做別的步驟。</li>
             <li><b>去背過的圖（透明背景）不適合</b>：先用還沒去背的主播圖做影片，做好之後再用 <span class="ui">背景移除工具</span>。</li>
             <li>圖片太小（小於 256×224）或太扁、太長，都不能用。</li>
             <li>有皇冠的付費素材不能用。</li>
@@ -453,7 +462,7 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
       <li>圖片轉影片沒有聲音；Canva 說明臉部的動作不一定穩定，嘴巴沒動就重新產生一次。</li>
     </ol>
   </details>
-  <footer><a href="../">← 回 Canva 課程首頁</a>　·　Cona 老師的資訊教室 · 我是虛擬主播 v1.11 · 2026-12-17</footer>
+  <footer><a href="../">← 回 Canva 課程首頁</a>　·　Cona 老師的資訊教室 · 我是虛擬主播 v1.12 · 2026-12-17</footer>
 </div>
 <div class="toast" id="toast"></div>
 
